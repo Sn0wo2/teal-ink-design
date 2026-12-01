@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import type { NDateLocale, NLocale } from 'naive-ui'
-import {
-  darkTheme,
-  NConfigProvider,
-  NDialogProvider,
-  NMessageProvider,
-} from 'naive-ui'
+import { darkTheme, NConfigProvider, type NDateLocale, NDialogProvider, type NLocale, NMessageProvider } from 'naive-ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
-import { themeKey } from '../context'
-import { darkThemeOverrides, lightThemeOverrides } from '../theme'
+import { localeKey, themeKey } from '../context'
+import { createThemeOverrides } from '../theme'
 import { createCssVariables, type TiColorMode } from '../tokens'
 import { setGlobalTheme } from '../utils/global-theme'
 
@@ -18,10 +12,7 @@ const props = withDefaults(defineProps<{
   locale: NLocale
   dateLocale: NDateLocale
   styleMountTarget?: ParentNode | null
-}>(), {
-  mode: 'light',
-  global: false,
-})
+}>(), { mode: 'light' })
 const emit = defineEmits<{ 'update:mode': [mode: TiColorMode] }>()
 const preference = typeof window === 'undefined' ? undefined : window.matchMedia('(prefers-color-scheme: dark)')
 const systemEvents = new AbortController()
@@ -30,6 +21,7 @@ const changing = ref(false)
 const systemDark = ref(preference?.matches ?? false)
 const resolveTheme = (mode: TiColorMode, dark = systemDark.value) => mode === 'system' ? (dark ? 'dark' : 'light') : mode
 const theme = computed(() => resolveTheme(currentMode.value))
+const themeOverrides = computed(() => createThemeOverrides(theme.value))
 const owner = Symbol('teal-ink-global-theme')
 let requestedMode = props.mode
 let mounted = false
@@ -82,6 +74,7 @@ async function setMode(next: TiColorMode, trigger?: HTMLElement) {
 }
 
 provide(themeKey, { mode: currentMode, theme, setMode })
+provide(localeKey, computed(() => props.locale.name))
 
 watch(() => props.mode, (next) => {
   if (next !== requestedMode) void setMode(next)
@@ -113,7 +106,7 @@ onBeforeUnmount(() => {
     :data-ti-changing="changing ? '' : undefined"
     :style="createCssVariables(theme)"
     :theme="theme === 'dark' ? darkTheme : null"
-    :theme-overrides="theme === 'dark' ? darkThemeOverrides : lightThemeOverrides"
+    :theme-overrides="themeOverrides"
     :locale="props.locale"
     :date-locale="props.dateLocale"
     :style-mount-target="props.styleMountTarget ?? null"
@@ -156,6 +149,8 @@ onBeforeUnmount(() => {
   }
 }
 
+:where(.ti-provider, :root[data-ti-theme] body) .n-h { font-family: var(--ti-font-serif); }
+
 @supports (corner-shape: squircle) {
   :is(.ti-provider, :root[data-ti-theme] body) :is(
     .n-base-selection,
@@ -164,18 +159,11 @@ onBeforeUnmount(() => {
     .n-button,
     .n-button__border,
     .n-button__state-border,
-    .n-checkbox-box,
-    .n-checkbox-box__border,
     .n-input,
     .n-input__border,
     .n-input__state-border,
     .n-message,
-    .n-tag
-  ) {
-    corner-shape: var(--ti-corner-shape-control);
-  }
-
-  :is(.ti-provider, :root[data-ti-theme] body) :is(
+    .n-tag,
     .n-alert,
     .n-auto-complete-menu,
     .n-base-select-menu,

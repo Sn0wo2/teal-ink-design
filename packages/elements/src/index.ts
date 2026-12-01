@@ -15,9 +15,6 @@ import {
   TiThemeSwitch,
   zhCN,
 } from "@teal-ink/vue"
-import darkIcon from "@teal-ink/vue/icons/theme-dark.svg?url"
-import lightIcon from "@teal-ink/vue/icons/theme-light.svg?url"
-import systemIcon from "@teal-ink/vue/icons/theme-system.svg?url"
 import {
   computed,
   defineComponent,
@@ -402,19 +399,8 @@ const themeSwitchBase = defineCustomElement(
   defineComponent({
     inheritAttrs: false,
     props: {
-      label: { type: String, default: "主题" },
-      labels: {
-        type: Object as PropType<Record<TiColorMode, string>>,
-        default: () => {
-          return { light: "浅色", dark: "深色", system: "跟随系统" }
-        },
-      },
-      icons: {
-        type: Object as PropType<Record<TiColorMode, string>>,
-        default: () => {
-          return { light: lightIcon, dark: darkIcon, system: systemIcon }
-        },
-      },
+      label: String,
+      labels: Object as PropType<Partial<Record<TiColorMode, string>>>,
     },
     setup: (props, { attrs }) => renderControl(TiThemeSwitch, () => props, attrs, [], true),
   }),

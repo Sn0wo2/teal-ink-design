@@ -8,9 +8,10 @@ export interface TiThemeContext {
 }
 
 export const themeKey: InjectionKey<TiThemeContext> = Symbol("teal-ink-theme")
+export const localeKey: InjectionKey<ComputedRef<string>> = Symbol("teal-ink-locale")
 
 export function useTiTheme() {
   const context = inject(themeKey)
-  if (!context) throw new Error("Teal Ink components must be rendered inside TiProvider")
+  if (!context) throw new Error("Render Teal Ink components inside a TiProvider")
   return context
 }

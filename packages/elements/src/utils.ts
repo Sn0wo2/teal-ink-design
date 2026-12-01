@@ -9,7 +9,6 @@ import {
   zhCN,
 } from "@teal-ink/vue"
 import styles from "@teal-ink/vue/style.css?inline"
-import { useMutationObserver } from "@vueuse/core"
 import {
   type Component,
   computed,
@@ -86,7 +85,7 @@ export function renderControl(
   relayTheme = false,
 ) {
   const host = useHost()
-  if (!host) throw new Error("Teal Ink elements require a custom element host")
+  if (!host) throw new Error("Teal Ink elements must render inside a custom element")
   const mode = ref<TiColorMode>("light")
   const fallback: ElementContext = {
     mode: () => mode.value,
@@ -115,12 +114,9 @@ export function renderControl(
       if (!sameNames(next, assigned.value)) assigned.value = next
     }
     updateSlots()
-    useMutationObserver(host, updateSlots, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["slot"],
-    })
+    const observer = new MutationObserver(updateSlots)
+    observer.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ["slot"] })
+    onBeforeUnmount(() => observer.disconnect())
   }
   return () => {
     const { class: _class, style: _style, ...forwarded } = attrs
@@ -164,7 +160,7 @@ export function registerElements(elements: Record<string, CustomElementConstruct
   for (const [name, element] of Object.entries(elements)) {
     const registered = customElements.get(name)
     if (registered === element) continue
-    if (registered) throw new Error(`Custom element ${name} is already registered`)
+    if (registered) throw new Error(`<${name}> is already defined by a different element class`)
     customElements.define(name, element)
   }
   if (!document.querySelector("style[data-ti-elements]")) {

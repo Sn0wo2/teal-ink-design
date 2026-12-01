@@ -5,10 +5,7 @@ withDefaults(defineProps<{
   title?: string
   raised?: boolean
   size?: 'small' | 'medium' | 'large'
-}>(), {
-  raised: false,
-  size: 'medium'
-})
+}>(), { size: 'medium' })
 
 defineOptions({ inheritAttrs: false })
 </script>

@@ -1,14 +1,23 @@
 import type { GlobalThemeOverrides } from "naive-ui"
-import { foundations, type TiTheme, themes } from "./tokens"
+import { foundations, palette, type TiTheme, themes } from "./tokens"
 
-type StateColorName = "primary" | "success" | "info" | "warning" | "error"
+const mix = (color: string, target: number, weight: number) =>
+  `#${[1, 3, 5]
+    .map((index) => {
+      const channel = Number.parseInt(color.slice(index, index + 2), 16)
+      return Math.round(channel + (target - channel) * weight)
+        .toString(16)
+        .padStart(2, "0")
+    })
+    .join("")}`
 
-function stateColor(name: StateColorName, color: string) {
+const stateColor = (name: "primary" | "success" | "info" | "warning" | "error", color: string) => {
+  const hover = mix(color, 255, 0.16)
   return {
     [`${name}Color`]: color,
-    [`${name}ColorHover`]: color,
-    [`${name}ColorPressed`]: color,
-    [`${name}ColorSuppl`]: color,
+    [`${name}ColorHover`]: hover,
+    [`${name}ColorPressed`]: mix(color, 0, 0.16),
+    [`${name}ColorSuppl`]: hover,
   }
 }
 
@@ -22,7 +31,7 @@ export function createThemeOverrides(theme: TiTheme): GlobalThemeOverrides {
       fontSize: "14px",
       lineHeight: foundations.lineHeightBody,
       borderRadius: foundations.radiusControl,
-      borderRadiusSmall: foundations.radiusControl,
+      borderRadiusSmall: "6px",
       heightSmall: "30px",
       heightMedium: foundations.controlHeight,
       heightLarge: "44px",
@@ -40,7 +49,7 @@ export function createThemeOverrides(theme: TiTheme): GlobalThemeOverrides {
       tableColor: colors.surface,
       textColorBase: colors.text,
       textColor1: colors.text,
-      textColor2: colors.textSecondary,
+      textColor2: colors.text,
       textColor3: colors.textSecondary,
       textColorDisabled: disabledText,
       placeholderColor: colors.textSecondary,
@@ -123,22 +132,71 @@ export function createThemeOverrides(theme: TiTheme): GlobalThemeOverrides {
     },
     Card: {
       borderColor: colors.border,
-      borderRadius: foundations.radiusDisplay,
+      borderRadius: foundations.radiusSurface,
       titleTextColor: colors.text,
       textColor: colors.text,
     },
     Tag: {
       textColor: colors.textSecondary,
       color: colors.surface,
+      colorBordered: colors.surface,
       border: `1px solid ${colors.border}`,
       textColorPrimary: colors.accentText,
       colorPrimary: colors.selection,
+      colorBorderedPrimary: colors.selection,
       borderPrimary: `1px solid ${colors.accentText}`,
     },
-    Dialog: { borderRadius: foundations.radiusDisplay },
+    Tooltip: { color: themes.dark.raised, textColor: themes.dark.text },
+    Slider: {
+      handleColor: palette.paper,
+      indicatorColor: themes.dark.raised,
+      indicatorTextColor: themes.dark.text,
+      indicatorBoxShadow: colors.shadowFloating,
+    },
+    Switch: { buttonColor: palette.paper },
+    BackTop: {
+      boxShadow: colors.shadowFloating,
+      boxShadowHover: colors.shadowFloating,
+      boxShadowPressed: colors.shadowFloating,
+    },
+    FloatButtonGroup: { boxShadow: colors.shadowFloating },
+    Skeleton: { color: `${colors.text}1a`, colorEnd: `${colors.text}29` },
+    Progress: { textColorLineInner: colors.canvas },
+    Rate: { itemColorActive: colors.accent },
+    FloatButton: {
+      colorPrimary: colors.accent,
+      colorPrimaryHover: colors.accentHover,
+      colorPrimaryPressed: colors.accentPressed,
+      textColorPrimary: colors.onAccent,
+      boxShadow: colors.shadowFloating,
+      boxShadowHover: colors.shadowFloating,
+      boxShadowPressed: colors.shadowFloating,
+    },
+    Carousel: {
+      dotColor: `${colors.text}33`,
+      dotColorFocus: `${colors.text}80`,
+      dotColorActive: colors.text,
+      arrowColor: colors.text,
+    },
+    Heatmap: {
+      mininumColor: colors.border,
+      activeColors:
+        theme === "dark"
+          ? [mix(colors.accent, 20, 0.7), mix(colors.accent, 20, 0.4), colors.accent, colors.accentHover]
+          : [mix(colors.accent, 255, 0.72), mix(colors.accent, 255, 0.4), colors.accent, colors.accentText],
+    },
+    Code: {
+      "mono-3": colors.textSecondary,
+      "hue-1": colors.info,
+      "hue-2": colors.accentText,
+      "hue-3": colors.info,
+      "hue-4": theme === "dark" ? colors.support : colors.text,
+      "hue-5": colors.text,
+      "hue-5-2": colors.error,
+      "hue-6": colors.info,
+      "hue-6-2": colors.accentText,
+    },
+    Dialog: { borderRadius: foundations.radiusSurface },
     Message: { borderRadius: foundations.radiusControl },
   }
 }
-
-export const lightThemeOverrides = createThemeOverrides("light")
-export const darkThemeOverrides = createThemeOverrides("dark")

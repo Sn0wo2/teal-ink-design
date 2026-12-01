@@ -11,15 +11,9 @@ withDefaults(defineProps<{
   tone: 'neutral',
   size: 'medium',
   round: true,
-  closable: false,
-  disabled: false
 })
 
 defineOptions({ inheritAttrs: false })
-
-defineEmits<{
-  close: [event: MouseEvent]
-}>()
 </script>
 
 <template>
@@ -30,7 +24,6 @@ defineEmits<{
     :round="round"
     :closable="closable"
     :disabled="disabled"
-    @close="$emit('close', $event)"
   >
     <slot />
   </NTag>

@@ -12,14 +12,10 @@ withDefaults(defineProps<{
 }>(), {
   variant: 'secondary',
   size: 'medium',
-  type: 'button'
+  type: 'button',
 })
 
 defineOptions({ inheritAttrs: false })
-
-defineEmits<{
-  click: [event: MouseEvent]
-}>()
 </script>
 
 <template>
@@ -35,7 +31,6 @@ defineEmits<{
     :block="block"
     :round="round"
     :attr-type="type"
-    @click="$emit('click', $event)"
   >
     <template v-if="$slots['icon']" #icon>
       <slot name="icon" />
