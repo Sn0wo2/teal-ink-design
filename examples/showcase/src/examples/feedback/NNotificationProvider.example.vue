@@ -4,7 +4,7 @@ import NotificationProviderActions from './parts/NotificationProviderActions.vue
 </script>
 
 <template>
-  <NNotificationProvider>
+  <NNotificationProvider :max="3">
     <NotificationProviderActions />
   </NNotificationProvider>
 </template>

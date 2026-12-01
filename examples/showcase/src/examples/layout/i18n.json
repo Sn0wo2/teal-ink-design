@@ -1,0 +1,416 @@
+{
+  "en": {
+    "NA": {
+      "sentence": "Missed an issue? Every chapter so far is in the {archive}, and you can change how often we write in your {preferences}.",
+      "archive": "reading archive",
+      "preferences": "email preferences"
+    },
+    "NBlockquote": {
+      "quote": "Some letters take a week to arrive and a year to answer. I keep those in the drawer by the window, where the afternoon light can reach them.",
+      "source": "— Lin Qing, “Letters never sent,” Letters from the Hills"
+    },
+    "NCard": {
+      "title": "Letters from the Hills",
+      "status": "Pre-order",
+      "description": "Twelve essays on old wells, afternoon tea and late snow, written over three winters in the hills above Dali.",
+      "specs": "248 pages · 130 × 184 mm · 500 numbered copies",
+      "sample": "Read a sample",
+      "reserve": "Reserve copy No. 321"
+    },
+    "NCollapse": {
+      "schedule": {
+        "title": "When do new chapters go out?",
+        "answer": "Every other Friday at 8:30 in the morning. Chapter 12 arrives on December 4."
+      },
+      "archive": {
+        "title": "Can I read earlier chapters?",
+        "answer": "Yes. Subscribers can read every published chapter on the studio site, along with Lin Qing’s notes."
+      },
+      "shipping": {
+        "title": "When do printed copies ship?",
+        "answer": "Pre-orders close on December 20, and numbered copies ship together on December 23."
+      }
+    },
+    "NCollapseTransition": {
+      "show": "Show the chapter 12 outline",
+      "hide": "Hide the outline",
+      "beats": {
+        "dawn": "Fog rises off the water before dawn",
+        "steps": "The teacher waits on the stone steps",
+        "river": "Midstream, the oars fall silent",
+        "bell": "The bell rings again from the far bank"
+      }
+    },
+    "NDivider": {
+      "details": {
+        "author": "Lin Qing",
+        "words": "4,820 words",
+        "time": "20-minute read"
+      },
+      "part": "Part two: The crossing",
+      "opening": "The fog came early that winter. When the school bell rang, the ferry was still tied up on the far bank, and the teacher began counting the steps down to the water.",
+      "next": "Chapter 13 arrives on December 18."
+    },
+    "NElement": {
+      "label": "Editor’s note",
+      "body": "Keep the bell. It’s the only sound that crosses the river before the boat does.",
+      "meta": "Su Wan · Chapter 12, paragraph 4"
+    },
+    "NFlex": {
+      "title": "Chapter 12: The fog rolls in",
+      "status": "Scheduled for Friday, December 4 at 8:30",
+      "preview": "Preview",
+      "edit": "Edit",
+      "motifs": {
+        "fog": "Fog",
+        "river": "River",
+        "winter": "Winter",
+        "bell": "The bell",
+        "letters": "Letters"
+      }
+    },
+    "NGrid": {
+      "ferry": {
+        "kind": "Serial novel",
+        "title": "The Ferry in Fog",
+        "status": "Chapter 12 goes out December 4"
+      },
+      "hills": {
+        "kind": "Essay collection",
+        "title": "Letters from the Hills",
+        "status": "320 of 500 copies reserved"
+      },
+      "zine": {
+        "kind": "Poetry zine",
+        "title": "Night Crossing",
+        "status": "Issue 7 in layout"
+      }
+    },
+    "NH1": {
+      "book": "The Ferry in Fog",
+      "part": "Part two: The crossing",
+      "chapter": "Chapter 12: The fog rolls in",
+      "scene": "Before dawn",
+      "notes": "Notes for the copyeditor",
+      "edited": "Last edited by Lin Qing on December 1"
+    },
+    "NHr": {
+      "closing": "That’s all for this issue. Chapter 13 will reach you on December 18, fog permitting.",
+      "footer": "You’re getting this letter because you subscribed to North Bank Studio. Reply any time; Lin Qing reads every one."
+    },
+    "NLayout": {
+      "studio": "North Bank Studio",
+      "folders": {
+        "drafts": "Drafts",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "chapter": "Chapter 13: Low water",
+      "excerpt": "By January the river had shrunk to a ribbon, and Old Zhou could walk halfway across on the stones.",
+      "status": "1,960 words · Saved at 9:40"
+    },
+    "NList": {
+      "header": "Reader letters · {count} new",
+      "letters": {
+        "chenYu": {
+          "initials": "CY",
+          "name": "Chen Yu",
+          "excerpt": "Finished chapter 11 on the night bus. Is the teacher coming back?",
+          "date": "Nov 30"
+        },
+        "daiLin": {
+          "initials": "DL",
+          "name": "Dai Lin",
+          "excerpt": "My grandmother also stopped everything for tea at four.",
+          "date": "Nov 28"
+        },
+        "shenHe": {
+          "initials": "SH",
+          "name": "Shen He",
+          "excerpt": "Our book club is reading the first ten chapters together this month.",
+          "date": "Nov 27"
+        }
+      }
+    },
+    "NOl": {
+      "stepsTitle": "How a chapter goes out",
+      "steps": {
+        "draft": "Lin Qing finishes the draft",
+        "edit": "Su Wan edits for shape and pace",
+        "copyedit": "Lu Chuan checks every line",
+        "send": "It goes out on Friday at 8:30"
+      },
+      "parcelTitle": "In every parcel",
+      "parcel": {
+        "copy": "A numbered copy of the book",
+        "bookmark": "A letterpress bookmark",
+        "postcard": "A postcard from Dali"
+      }
+    },
+    "NP": {
+      "synopsis": "For forty years Old Zhou has rowed the same crossing. Then, one foggy winter, a teacher arrives from the city, and the town begins to talk about building a bridge.",
+      "schedule": "A new chapter every other Friday. Subscribers can read the full archive."
+    },
+    "NRow": {
+      "pages": "Pages",
+      "trim": "Trim size in mm",
+      "copies": "Numbered copies",
+      "binding": "Printed on cream paper and sewn by hand in Hangzhou."
+    },
+    "NScrollbar": {
+      "page": "p. {page}",
+      "queries": {
+        "title": "The chapter title doesn’t match the table of contents.",
+        "fare": "Two coins or three? The fare went up in chapter 7.",
+        "years": "Forty years here, thirty-nine in chapter 3.",
+        "steps": "36 stone steps here, 38 in chapter 9.",
+        "sunrise": "Sunrise at 6:40 seems early for December.",
+        "teacher": "The teacher’s name appears for the first time. Add it to the style sheet?",
+        "dialect": "Keep Old Zhou’s dialect word, or add a footnote?",
+        "bell": "The bell rings twice on this page. On purpose?",
+        "dashes": "The dialogue mixes em dashes and spaced en dashes."
+      }
+    },
+    "NSpace": {
+      "saved": "Saved at 9:40",
+      "discard": "Discard changes",
+      "save": "Save draft",
+      "schedule": "Schedule chapter 13"
+    },
+    "NSplit": {
+      "manuscript": "Manuscript",
+      "text": "The teacher asked whether the fog ever lifted before noon. Old Zhou took three strokes to think about it, then said that depended on who was asking.",
+      "notes": "Notes",
+      "list": {
+        "suWan": "Su Wan: Lovely. Keep the three strokes.",
+        "luChuan": "Lu Chuan: Chapter 4 says “midday,” not “noon.”"
+      }
+    },
+    "NText": {
+      "strong": "Names on first mention",
+      "italic": "Inner monologue",
+      "underline": "Added in copyedit",
+      "delete": "Cut in copyedit",
+      "success": "Ready to send",
+      "warning": "2 open queries",
+      "error": "Cover alt text missing",
+      "secondary": "Margin note"
+    },
+    "NThing": {
+      "initials": "HB",
+      "name": "Han Bo",
+      "time": "Yesterday at 10:14 pm",
+      "reader": "Subscriber since chapter 1 · Harbin",
+      "letter": "I grew up beside a crossing much like this one. After the bridge opened, my grandfather still walked down to the old landing every morning to see who was waiting. Thank you for writing Old Zhou.",
+      "reply": "Reply",
+      "feature": "Add to next issue"
+    }
+  },
+  "zh-CN": {
+    "NA": {
+      "sentence": "错过了哪一期？已发布的章节都在{archive}里，来信频率可以在{preferences}中调整。",
+      "archive": "往期存档",
+      "preferences": "邮件偏好设置"
+    },
+    "NBlockquote": {
+      "quote": "有些信走一周才到，却要一年才能回。我把它们放在窗边的抽屉里，下午的光照得到的地方。",
+      "source": "——林青《山间来信 · 没寄出的信》"
+    },
+    "NCard": {
+      "title": "山间来信",
+      "status": "预售中",
+      "description": "十二篇散文，写老井、午后的茶和迟来的雪，成于大理山间的三个冬天。",
+      "specs": "248 页 · 130 × 184 mm · 限印 500 册",
+      "sample": "试读",
+      "reserve": "预订第 321 册"
+    },
+    "NCollapse": {
+      "schedule": {
+        "title": "新章节什么时候发出？",
+        "answer": "隔周周五早上 8:30 发出。第 12 章将在 12 月 4 日送达。"
+      },
+      "archive": {
+        "title": "能补读之前的章节吗？",
+        "answer": "可以。订阅读者可以在工作室网站上读到所有已发布的章节，还有林青的创作笔记。"
+      },
+      "shipping": {
+        "title": "纸质书什么时候发货？",
+        "answer": "预售截至 12 月 20 日，编号本将在 12 月 23 日统一发出。"
+      }
+    },
+    "NCollapseTransition": {
+      "show": "展开第 12 章大纲",
+      "hide": "收起大纲",
+      "beats": {
+        "dawn": "天亮前，雾从水面升起",
+        "steps": "女教师在石阶上等船",
+        "river": "船到江心，桨声停了",
+        "bell": "对岸又一次传来钟声"
+      }
+    },
+    "NDivider": {
+      "details": {
+        "author": "林青",
+        "words": "4,820 字",
+        "time": "约 20 分钟读完"
+      },
+      "part": "第二部 · 渡",
+      "opening": "那年冬天，雾来得早。上课铃响的时候，渡船还系在对岸，女教师开始一级一级地数通往水边的石阶。",
+      "next": "第 13 章将在 12 月 18 日送达。"
+    },
+    "NElement": {
+      "label": "编辑批注",
+      "body": "保留钟声。只有它比船更早过江。",
+      "meta": "苏晚 · 第 12 章第 4 段"
+    },
+    "NFlex": {
+      "title": "第十二章 · 起雾",
+      "status": "已排期：12 月 4 日（周五）8:30",
+      "preview": "预览",
+      "edit": "编辑",
+      "motifs": {
+        "fog": "雾",
+        "river": "江",
+        "winter": "冬天",
+        "bell": "钟声",
+        "letters": "书信"
+      }
+    },
+    "NGrid": {
+      "ferry": {
+        "kind": "连载小说",
+        "title": "雾中渡口",
+        "status": "第 12 章 12 月 4 日发出"
+      },
+      "hills": {
+        "kind": "散文集",
+        "title": "山间来信",
+        "status": "已预订 320 / 500 册"
+      },
+      "zine": {
+        "kind": "诗歌小志",
+        "title": "夜航",
+        "status": "第 7 期排版中"
+      }
+    },
+    "NH1": {
+      "book": "雾中渡口",
+      "part": "第二部 · 渡",
+      "chapter": "第十二章 · 起雾",
+      "scene": "天亮之前",
+      "notes": "给校对的备注",
+      "edited": "林青最后修改于 12 月 1 日"
+    },
+    "NHr": {
+      "closing": "这一期就到这里。第 13 章将在 12 月 18 日到达，如果雾不太大的话。",
+      "footer": "你收到这封信，是因为订阅了北岸工作室。欢迎随时回信，林青会一封封读。"
+    },
+    "NLayout": {
+      "studio": "北岸工作室",
+      "folders": {
+        "drafts": "草稿",
+        "scheduled": "已排期",
+        "published": "已发布"
+      },
+      "chapter": "第十三章 · 枯水",
+      "excerpt": "到了一月，江水瘦成一条带子，老周踩着石头就能走到江心。",
+      "status": "1,960 字 · 9:40 已保存"
+    },
+    "NList": {
+      "header": "读者来信 · {count} 封新信",
+      "letters": {
+        "chenYu": {
+          "initials": "陈",
+          "name": "陈雨",
+          "excerpt": "在夜班车上读完了第 11 章。女教师还会回来吗？",
+          "date": "11 月 30 日"
+        },
+        "daiLin": {
+          "initials": "戴",
+          "name": "戴琳",
+          "excerpt": "我外婆也是一到四点就放下手里的事去泡茶。",
+          "date": "11 月 28 日"
+        },
+        "shenHe": {
+          "initials": "沈",
+          "name": "沈禾",
+          "excerpt": "我们读书会这个月一起读前十章。",
+          "date": "11 月 27 日"
+        }
+      }
+    },
+    "NOl": {
+      "stepsTitle": "一章是怎样发出的",
+      "steps": {
+        "draft": "林青写完初稿",
+        "edit": "苏晚调整结构和节奏",
+        "copyedit": "陆川逐行校对",
+        "send": "周五 8:30 准时发出"
+      },
+      "parcelTitle": "每个包裹里有",
+      "parcel": {
+        "copy": "一册编号本",
+        "bookmark": "一枚凸版印刷书签",
+        "postcard": "一张从大理寄出的明信片"
+      }
+    },
+    "NP": {
+      "synopsis": "老周在同一个渡口摆了四十年船。直到那个多雾的冬天，城里来了一位女教师，镇上开始有人说要修桥。",
+      "schedule": "隔周周五更新，订阅读者可以读到全部往期。"
+    },
+    "NRow": {
+      "pages": "页数",
+      "trim": "开本（毫米）",
+      "copies": "限量编号本",
+      "binding": "米白纸印刷，在杭州手工锁线装订。"
+    },
+    "NScrollbar": {
+      "page": "第 {page} 页",
+      "queries": {
+        "title": "章节标题和目录里的不一致。",
+        "fare": "两枚还是三枚硬币？第 7 章里渡资涨过一次。",
+        "years": "这里写四十年，第 3 章写的是三十九年。",
+        "steps": "这里石阶是 36 级，第 9 章是 38 级。",
+        "sunrise": "十二月早上 6:40 日出，似乎偏早。",
+        "teacher": "女教师的名字第一次出现，要加进体例表吗？",
+        "dialect": "老周的方言词是保留，还是加脚注？",
+        "bell": "这一页钟响了两次，是有意的吗？",
+        "dashes": "对话里的破折号长短混用。"
+      }
+    },
+    "NSpace": {
+      "saved": "9:40 已保存",
+      "discard": "放弃修改",
+      "save": "保存草稿",
+      "schedule": "排期第 13 章"
+    },
+    "NSplit": {
+      "manuscript": "正文",
+      "text": "女教师问，雾会不会在中午前散。老周划了三桨，才说：那要看是谁在问。",
+      "notes": "批注",
+      "list": {
+        "suWan": "苏晚：很好，保留「划了三桨」。",
+        "luChuan": "陆川：第 4 章用的是「正午」，不是「中午」。"
+      }
+    },
+    "NText": {
+      "strong": "人名首次出现",
+      "italic": "内心独白",
+      "underline": "校对时补入",
+      "delete": "校对时删去",
+      "success": "可以发送",
+      "warning": "还有 2 处疑问",
+      "error": "封面缺少替代文本",
+      "secondary": "页边批注"
+    },
+    "NThing": {
+      "initials": "韩",
+      "name": "韩博",
+      "time": "昨天 22:14",
+      "reader": "从第 1 章开始订阅 · 哈尔滨",
+      "letter": "我在一个很像这样的渡口边长大。桥修好以后，爷爷每天早上还是会走到老码头，看看有没有人在等船。谢谢你写出了老周。",
+      "reply": "回信",
+      "feature": "选入下期"
+    }
+  }
+}

@@ -1,421 +1,521 @@
 <script setup lang="ts">
-import * as library from '@teal-ink/vue'
-import {
-  NCode,
-  NDataTable,
-  NElement,
-  NEmpty,
-  NFlex,
-  NFormItem,
-  NH2,
-  NH3,
-  NMenu,
-  NScrollbar,
-  NSelect,
-  NTabPane,
-  NTabs,
-  NText,
-  TiButton,
-  TiInput,
-  useTiTheme,
-} from '@teal-ink/vue'
-import { type Component, computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { NCode, NEmpty, NFormItem, NSelect, NSpin, NTable, type SelectOption, TiButton, TiInput, useTiTheme } from '@teal-ink/vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { copyToClipboard } from '../utils/clipboard'
-import { exampleName } from '../utils/example-name'
+import { examples, groups } from '../examples'
+import { useCopy } from '../utils/clipboard'
 
-const groups = ['teal', 'inputs', 'display', 'feedback', 'layout'] as const
-type Group = (typeof groups)[number]
-type Tab = 'preview' | 'source' | 'api' | 'import'
-const defaultComponent = 'TiButton'
-const privateProp = /^(private|internal|builtinTheme)/
-const eventProp = /^on[A-Z]/
-const isGroup = (value: string | undefined): value is Group => groups.includes(value as Group)
+const views = ['preview', 'code', 'api'] as const
+const isolated = new Set(['NGlobalStyle', 'NThemeEditor'])
+const internalProp = /^(private|internal|builtinTheme)/
 
 const { t, locale } = useI18n({ useScope: 'global' })
-const exampleSources = import.meta.glob<string>('../examples/*/*[.-]example.vue', { eager: true, query: '?raw', import: 'default' })
-const examples = Object.entries(import.meta.glob<Component>('../examples/*/*[.-]example.vue', { eager: true, import: 'default' }))
-  .map(([path, example]) => {
-    const group = path.split('/').at(-2)
-    if (!isGroup(group)) throw new Error(`Invalid example path: ${path}`)
-    const name = exampleName(path)
-    const source = exampleSources[path]
-    if (source === undefined) throw new Error(`Missing example source: ${path}`)
-    return {
-      name,
-      example,
-      source,
-      group,
-      component: library[name as keyof typeof library] as Component,
-    }
-  }).sort((a, b) => a.name.localeCompare(b.name))
-const exampleByName = new Map(examples.map((entry) => [entry.name, entry] as const))
-
-const initialName = new URLSearchParams(window.location.search).get('component')
-const selectedName = ref(initialName && exampleByName.has(initialName) ? initialName : defaultComponent)
-const selectedEntry = computed(() => {
-  const entry = exampleByName.get(selectedName.value)
-  if (!entry) throw new Error(`Unknown component example: ${selectedName.value}`)
-  return entry
-})
-const searchText = ref('')
-const categoryFilter = ref<Group | 'all'>('all')
-const activeTab = ref<Tab>('preview')
-const tabProps = (name: Tab) => {
-  return {
-    role: 'button',
-    tabindex: 0,
-    'aria-pressed': activeTab.value === name,
-    onKeydown(event: KeyboardEvent) {
-      if (event.key !== 'Enter' && event.key !== ' ') return
-      event.preventDefault()
-      activeTab.value = name
-    },
-  }
-}
-const resetKey = ref(0)
-const copyMessage = ref<'copied' | 'copyFailed' | ''>('')
-const locationEvents = new AbortController()
+const copy = useCopy()
 const { theme } = useTiTheme()
-const groupLabel = (group: Group, count: number) =>
-  t('workshop.groupCount', { label: t(`workshop.groups.${group}`), count })
-const categoryOptions = computed(() => [
-  { label: t('workshop.allCategories', { count: examples.length }), value: 'all' },
-  ...groups.map((group) => {
-    return {
-      label: groupLabel(group, examples.filter((entry) => entry.group === group).length),
-      value: group,
-    }
-  }),
-])
-const filteredEntries = computed(() => {
-  const query = searchText.value.trim().toLocaleLowerCase(locale.value)
-  return examples.filter((entry) => {
-    const matchesQuery =
-      !query || `${entry.name} ${t(`workshop.groups.${entry.group}`)}`.toLocaleLowerCase().includes(query)
-    return matchesQuery && (categoryFilter.value === 'all' || entry.group === categoryFilter.value)
+const byName = new Map(examples.flatMap((example) => [example.name, ...example.members].map((name) => [name, example])))
+const fallback = byName.get('TiButton')
+if (!fallback) throw new Error('The TiButton example is missing')
+const fromLocation = () => byName.get(new URLSearchParams(location.search).get('component') ?? '') ?? fallback
+const current = shallowRef(fromLocation())
+const view = ref<(typeof views)[number]>('preview')
+const query = ref('')
+const resetKey = ref(0)
+const library = shallowRef<Record<string, unknown>>()
+const libraryFailed = ref(false)
+const list = useTemplateRef<HTMLElement>('list')
+const sync = () => {
+  current.value = fromLocation()
+}
+
+const directory = computed(() => {
+  const text = query.value.trim().toLocaleLowerCase()
+  return groups.flatMap((group) => {
+    const items = examples.flatMap((example) => {
+      const found = example.group === group && match(example, text)
+      return found ? [found] : []
+    })
+    return items.length ? [{ group, items }] : []
   })
 })
-const componentOptions = computed(() => filteredEntries.value.map(({ name }) => {
-  return { label: name, value: name }
-}))
-const menuOptions = computed(() => groups.map((group) => {
-  const entries = filteredEntries.value.filter((entry) => entry.group === group)
-  return {
-    type: 'group' as const,
-    key: group,
-    label: groupLabel(group, entries.length),
-    children: entries.map(({ name }) => {
-      return { label: name, key: name }
-    }),
-  }
-}).filter((group) => group.children.length))
-const previewFrameSrc = computed(() => {
-  const url = new URL(window.location.href)
-  url.search = ''
-  url.hash = ''
-  url.searchParams.set('preview', selectedName.value)
-  url.searchParams.set('theme', theme.value)
-  url.searchParams.set('lang', locale.value)
-  return `${url.pathname}${url.search}`
+const focusable = computed(() => {
+  const visible = directory.value.flatMap(({ items }) => items.map(({ example }) => example))
+  return visible.includes(current.value) ? current.value : visible[0]
 })
-const propRows = computed(() => Object.entries((selectedEntry.value.component as { props?: Record<string, unknown> }).props ?? {})
-  .filter(([name]) => !privateProp.test(name)).map(([name, value]) => {
-    const prop = value && typeof value === 'object' ? value as { type?: unknown; default?: unknown } : { type: value }
+const options = computed(() =>
+  groups.map((group) => {
+    return {
+      type: 'group' as const,
+      key: group,
+      label: t(`workshop.groups.${group}`),
+      children: examples
+        .filter((example) => example.group === group)
+        .map(({ name }) => {
+          return { label: name, value: name }
+        }),
+    }
+  }),
+)
+const names = computed(() => [current.value.name, ...current.value.members])
+const frameSource = computed(
+  () => `?${new URLSearchParams({ preview: current.value.name, theme: theme.value, lang: locale.value })}`,
+)
+const code = computed(() => [
+  { key: 'import', language: 'javascript', source: `import { ${names.value.join(', ')} } from '@teal-ink/vue'` },
+  { key: 'source', language: 'html', source: current.value.source },
+])
+const api = computed(() => {
+  const components = library.value
+  if (!components) return []
+  return names.value.map((name) => {
+    const component = components[name] as {
+      props?: Record<string, unknown>
+      emits?: string[] | Record<string, unknown>
+    }
+    const events = Array.isArray(component.emits) ? component.emits : Object.keys(component.emits ?? {})
     return {
       name,
-      category: t(eventProp.test(name) ? 'workshop.events' : 'workshop.props'),
-      type: [prop.type].flat().filter((type): type is { name: string } => typeof type === 'function').map((type) => type.name.toLowerCase()).join(' | ') || t('workshop.unknownType'),
-      defaultValue: typeof prop.default === 'function' ? t('workshop.factoryDefault') : String(prop.default ?? '—'),
+      rows: [
+        ...Object.entries(component.props ?? {})
+          .filter(([prop]) => !internalProp.test(prop))
+          .map(([prop, definition]) => describe(prop, definition)),
+        ...events.map((event) => {
+          return { name: `on${event.charAt(0).toUpperCase()}${event.slice(1)}`, type: 'function', value: '—' }
+        }),
+      ],
     }
-  }))
-const importCode = computed(() => {
-  const names = selectedName.value === 'TiProvider' ? 'TiProvider' : `${selectedName.value}, TiProvider`
-  return `import { ${names} } from '@teal-ink/vue'\nimport '@teal-ink/vue/style.css'`
+  })
 })
 
-function resetView() {
-  activeTab.value = 'preview'
-  copyMessage.value = ''
+function match(example: (typeof examples)[number], text: string) {
+  if (!text) return { example, hits: [] }
+  const hits = example.members.filter((member) => member.toLocaleLowerCase().includes(text))
+  const label = `${example.name} ${t(`workshop.groups.${example.group}`)}`.toLocaleLowerCase()
+  return hits.length || label.includes(text) ? { example, hits } : undefined
 }
 
-function selectComponent(name: string) {
-  if (!exampleByName.has(name)) return
-  selectedName.value = name
-  resetView()
-  const url = new URL(window.location.href)
-  url.searchParams.set('component', name)
-  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+function filter(pattern: string, option: SelectOption) {
+  const example = byName.get(String(option.value))
+  return example !== undefined && match(example, pattern.trim().toLocaleLowerCase()) !== undefined
 }
 
-async function copyImport() {
-  copyMessage.value = (await copyToClipboard(importCode.value)) ? 'copied' : 'copyFailed'
+function describe(name: string, definition: unknown) {
+  const prop: { type?: unknown; default?: unknown } =
+    typeof definition === 'object' && definition !== null && !Array.isArray(definition) ? definition : { type: definition }
+  const types = [
+    ...new Set([prop.type].flat().map((type) => (typeof type === 'function' ? type.name.toLowerCase() : 'any'))),
+  ]
+  let value = types.includes('boolean') ? 'false' : '—'
+  if ('default' in prop) value = typeof prop.default === 'function' ? '() => …' : String(JSON.stringify(prop.default))
+  return { name, type: types.join(' | '), value }
 }
 
-function handleMenuKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Enter' && event.key !== ' ') return
-  const name = (event.target as HTMLElement).getAttribute('data-component')
-  if (!name) return
+function loadLibrary() {
+  libraryFailed.value = false
+  void import('../utils/library').then(
+    (module) => {
+      library.value = module.library
+    },
+    () => {
+      libraryFailed.value = true
+    },
+  )
+}
+
+function show(next: (typeof views)[number]) {
+  view.value = next
+  if (next === 'api' && !library.value) loadLibrary()
+}
+
+function select(name: string) {
+  const example = byName.get(name)
+  if (!example) return
+  current.value = example
+  const url = new URL(location.href)
+  url.searchParams.set('component', example.name)
+  history.replaceState(history.state, '', url)
+}
+
+function move(event: KeyboardEvent) {
+  const items = [...(list.value?.querySelectorAll('button') ?? [])]
+  const index = items.indexOf(event.target as HTMLButtonElement)
+  const targets: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 }
+  const next = items[targets[event.key] ?? -1]
+  if (index < 0 || !next) return
   event.preventDefault()
-  selectComponent(name)
+  next.focus()
 }
 
-function syncFromLocation() {
-  const name = new URLSearchParams(window.location.search).get('component')
-  selectedName.value = name && exampleByName.has(name) ? name : defaultComponent
-  resetView()
-}
-
-onMounted(async () => {
-  window.addEventListener('popstate', syncFromLocation, { signal: locationEvents.signal })
-  if (initialName && exampleByName.has(initialName)) {
-    await nextTick()
-    document.getElementById('components')?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start',
-    })
-  }
+onMounted(() => {
+  window.addEventListener('popstate', sync)
+  if (!new URLSearchParams(location.search).has('component')) return
+  const item = list.value?.querySelector<HTMLElement>('[aria-current]')
+  if (list.value && item) list.value.scrollTop = item.offsetTop - list.value.clientHeight / 2
+  if (!location.hash) document.getElementById('components')?.scrollIntoView()
 })
-onBeforeUnmount(() => locationEvents.abort())
+onBeforeUnmount(() => window.removeEventListener('popstate', sync))
 </script>
 
 <template>
-  <NFlex id="components" vertical class="workshop" role="region" aria-labelledby="workshop-title">
-    <NH2 id="workshop-title" class="section-title">{{ t('showcase.components') }}</NH2>
-
+  <div class="workshop">
     <div class="workbench">
-      <aside class="directory" :aria-label="t('workshop.directoryAndFilters')">
-        <NFlex vertical class="directory__filters">
-          <TiInput id="component-search" v-model="searchText" :label="t('workshop.searchComponents')" :placeholder="t('workshop.nameOrCategory')" clearable />
-          <div class="directory__selects">
-            <NFormItem :label="t('workshop.exampleCategory')" :show-feedback="false">
-              <NSelect v-model:value="categoryFilter" :aria-label="t('workshop.exampleCategory')" :options="categoryOptions" />
-            </NFormItem>
-            <NFormItem :label="t('workshop.quickSelect')" :show-feedback="false" class="directory__mobile-picker">
-              <NSelect :value="selectedName" :aria-label="t('workshop.quickSelect')" :options="componentOptions" filterable @update:value="selectComponent" />
-            </NFormItem>
+      <aside class="directory" :aria-label="t('workshop.directory')">
+        <TiInput
+          v-model="query"
+          class="directory__search"
+          :label="t('workshop.search')"
+          :placeholder="t('workshop.placeholder')"
+          :hint="t('workshop.count', { examples: examples.length, components: byName.size })"
+          clearable
+        />
+        <NFormItem class="directory__picker" :label="t('workshop.picker')" :show-feedback="false">
+          <NSelect
+            :value="current.name"
+            :options="options"
+            :filter="filter"
+            :aria-label="t('workshop.picker')"
+            filterable
+            @update:value="select"
+          />
+        </NFormItem>
+        <div v-if="directory.length" ref="list" class="directory__list">
+          <div v-for="{ group, items } in directory" :key="group" class="directory__group">
+            <h3>{{ t(`workshop.groups.${group}`) }}</h3>
+            <ul>
+              <li v-for="{ example, hits } in items" :key="example.name">
+                <button
+                  type="button"
+                  class="directory__item"
+                  :tabindex="example === focusable ? 0 : -1"
+                  :aria-current="example === current ? 'true' : undefined"
+                  @click="select(example.name)"
+                  @keydown="move"
+                >
+                  {{ example.name }}<span v-if="hits.length" class="directory__hits">{{ hits.join(', ') }}</span>
+                </button>
+              </li>
+            </ul>
           </div>
-          <NFlex v-if="filteredEntries.length" class="directory__list" :wrap="false" :aria-label="t('workshop.availableComponents')">
-            <NScrollbar style="height: 360px">
-              <NMenu :value="selectedName" :options="menuOptions" :indent="8" :root-indent="10"
-                :aria-label="t('workshop.availableComponents')"
-                :node-props="option => { return { tabindex: option.type === 'group' ? undefined : 0, 'data-component': String(option.key) } }"
-                @update:value="selectComponent" @keydown="handleMenuKeydown" />
-            </NScrollbar>
-          </NFlex>
-          <NEmpty v-else :description="t('workshop.noMatchingComponents')" class="directory__empty" aria-live="polite">
-            <template #extra><TiButton @click="searchText = ''; categoryFilter = 'all'">{{ t('workshop.clearFilters') }}</TiButton></template>
-          </NEmpty>
-        </NFlex>
+        </div>
+        <NEmpty v-else class="directory__empty" :description="t('workshop.empty', { query })">
+          <template #extra>
+            <TiButton size="small" @click="query = ''">{{ t('workshop.clear') }}</TiButton>
+          </template>
+        </NEmpty>
       </aside>
 
-      <section class="stage" :aria-label="t('workshop.previewAndApi')">
-        <header class="stage__header">
-          <NH3 class="stage__title">{{ selectedEntry.name }}</NH3>
-          <TiButton size="small" @click="resetKey++; resetView()">{{ t('workshop.resetExample') }}</TiButton>
+      <section class="stage" aria-labelledby="stage-title">
+        <header class="stage__head">
+          <div class="stage__meta">
+            <p class="stage__group">{{ t(`workshop.groups.${current.group}`) }}</p>
+            <h3 id="stage-title" class="stage__title">{{ current.name }}</h3>
+            <p v-if="current.members.length" class="stage__members">
+              {{ t('workshop.members', { names: current.members.join(', ') }) }}
+            </p>
+          </div>
+          <div class="views" role="group" :aria-label="t('workshop.view')">
+            <button v-for="name in views" :key="name" type="button" :aria-pressed="view === name" @click="show(name)">
+              {{ t(`workshop.views.${name}`) }}
+            </button>
+          </div>
         </header>
-        <NTabs v-model:value="activeTab" type="line" class="stage__tabs">
-          <NTabPane name="preview" :tab="t('workshop.preview')" :tab-props="tabProps('preview')">
-            <div class="stage__preview">
-              <NElement v-if="['NGlobalStyle', 'NThemeEditor'].includes(selectedName)" :key="resetKey" tag="iframe" :src="previewFrameSrc" :title="t('workshop.isolatedPreview', { name: selectedEntry.name })" class="preview-frame" />
-              <NFlex v-else :key="`${selectedName}-${resetKey}`" vertical :data-ti-example="selectedName" class="stage__example">
-                <component :is="selectedEntry.example" />
-              </NFlex>
+
+        <div v-if="view === 'preview'" class="stage__body">
+          <iframe
+            v-if="isolated.has(current.name)"
+            :key="resetKey"
+            class="preview preview--frame"
+            :src="frameSource"
+            :title="t('workshop.isolated', { name: current.name })"
+          />
+          <div v-else :key="`${current.name}-${resetKey}`" class="preview">
+            <div class="preview__content"><component :is="current.component" /></div>
+          </div>
+          <div class="preview__tools">
+            <TiButton variant="text" size="small" @click="resetKey++">{{ t('workshop.reset') }}</TiButton>
+            <TiButton variant="text" size="small" tag="a" :href="frameSource" target="_blank" rel="noopener">
+              {{ t('workshop.open') }}
+            </TiButton>
+          </div>
+        </div>
+
+        <div v-else-if="view === 'code'" class="stage__body code">
+          <div v-for="block in code" :key="block.key" class="code__block">
+            <div class="code__bar">
+              <span>{{ t(`workshop.code.${block.key}`) }}</span>
+              <TiButton
+                variant="text"
+                size="small"
+                :aria-label="t(`workshop.code.${block.key}Copy`)"
+                @click="copy(block.source, t(`workshop.code.${block.key}`))"
+              >
+                {{ t('common.copy') }}
+              </TiButton>
             </div>
-          </NTabPane>
-          <NTabPane name="source" :tab="t('workshop.sourceTab')" :tab-props="tabProps('source')">
-            <NCode :code="selectedEntry.source" language="html" show-line-numbers class="stage__source stage__code" />
-          </NTabPane>
-          <NTabPane name="api" :tab="t('workshop.apiTab')" :tab-props="tabProps('api')">
-            <NFlex vertical class="stage__api">
-              <NText depth="3">{{ t('workshop.apiExplanation') }}</NText>
-              <NDataTable v-if="propRows.length" :columns="[
-                { title: t('workshop.name'), key: 'name', width: 180 },
-                { title: t('workshop.category'), key: 'category', width: 80 },
-                { title: t('workshop.type'), key: 'type', width: 180 },
-                { title: t('workshop.defaultValue'), key: 'defaultValue', width: 160 },
-              ]" :data="propRows" :row-key="row => row.name" :scroll-x="600" :max-height="480" size="small" />
-              <NEmpty v-else :description="t('workshop.noRuntimeProps')" />
-            </NFlex>
-          </NTabPane>
-          <NTabPane name="import" :tab="t('workshop.importTab')" :tab-props="tabProps('import')">
-            <NFlex vertical class="stage__import">
-              <TiButton class="stage__copy" size="small" @click="copyImport">{{ t('workshop.copyCode') }}</TiButton>
-              <NCode :code="importCode" language="javascript" class="stage__code" />
-              <NText depth="3">{{ t('workshop.providerExplanation') }}</NText>
-              <NText type="primary" aria-live="polite">{{ copyMessage ? t(`workshop.${copyMessage}`) : '' }}</NText>
-            </NFlex>
-          </NTabPane>
-        </NTabs>
+            <NCode
+              :code="block.source"
+              :language="block.language"
+              :show-line-numbers="block.key === 'source'"
+              class="code__content"
+            />
+          </div>
+        </div>
+
+        <div v-else class="stage__body api">
+          <p class="api__note">{{ t('workshop.apiNote') }}</p>
+          <NEmpty v-if="libraryFailed" role="alert" :description="t('workshop.apiFailed')">
+            <template #extra>
+              <TiButton size="small" @click="loadLibrary">{{ t('workshop.retry') }}</TiButton>
+            </template>
+          </NEmpty>
+          <NSpin v-else-if="!library" />
+          <section v-for="entry in api" :key="entry.name" :aria-labelledby="`api-${entry.name}`">
+            <h4 :id="`api-${entry.name}`" class="api__name">{{ entry.name }}</h4>
+            <div v-if="entry.rows.length" class="api__table">
+              <NTable size="small">
+                <thead>
+                  <tr>
+                    <th v-for="column in ['name', 'type', 'value']" :key="column">
+                      {{ t(`workshop.columns.${column}`) }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in entry.rows" :key="row.name">
+                    <td><code>{{ row.name }}</code></td>
+                    <td><code>{{ row.type }}</code></td>
+                    <td><code>{{ row.value }}</code></td>
+                  </tr>
+                </tbody>
+              </NTable>
+            </div>
+            <p v-else class="api__note">{{ t('workshop.noProps') }}</p>
+          </section>
+        </div>
       </section>
     </div>
-  </NFlex>
+  </div>
 </template>
 
 <style scoped lang="scss">
 .workshop {
-  width: 100%;
   min-width: 0;
   container-type: inline-size;
-  color: var(--ti-color-text);
-  font-family: var(--ti-font-sans);
-  overflow-wrap: anywhere;
 }
-.section-title {
-  margin: 0;
-  font: 400 var(--ti-font-size-heading) / var(--ti-line-height-heading) var(--ti-font-serif);
-  letter-spacing: -0.02em;
-}
+h3, h4, p { margin: 0; }
+code { font-family: var(--ti-font-mono); }
 .workbench {
   display: grid;
-  grid-template-columns: minmax(220px, 0.28fr) minmax(0, 1fr);
-  min-width: 0;
+  grid-template-columns: 256px minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--ti-color-border);
-  border-radius: var(--ti-radius-display);
+  border-radius: var(--ti-radius-surface);
   corner-shape: var(--ti-corner-shape);
   background: var(--ti-color-raised);
 }
 .directory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ti-space-4);
   min-width: 0;
-  padding: var(--ti-space-5);
+  padding: var(--ti-space-5) var(--ti-space-4);
   border-right: 1px solid var(--ti-color-border);
   background: var(--ti-color-surface);
 }
-.directory__selects {
-  display: grid;
-  min-width: 0;
-  gap: var(--ti-space-4);
+.directory__picker { display: none; }
+.directory__list {
+  position: relative;
+  flex: 1 0 0;
+  min-height: 320px;
+  margin-inline: calc(-1 * var(--ti-space-2));
+  padding: var(--ti-space-1) var(--ti-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.directory__filters :deep(.ti-input__label),
-.directory__filters :deep(.n-form-item-label) {
+.directory__group {
+  & + & { margin-top: var(--ti-space-4); }
+
+  h3 {
+    padding: 0 var(--ti-space-3) var(--ti-space-1);
+    color: var(--ti-color-text-secondary);
+    font-size: var(--ti-font-size-caption);
+    font-weight: 500;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.directory__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ti-space-2);
+  width: 100%;
+  min-height: 32px;
+  padding: var(--ti-space-1) var(--ti-space-3);
+  border: 0;
+  border-radius: var(--ti-radius-control);
+  background: none;
+  color: var(--ti-color-text);
+  font: var(--ti-font-size-label) / 1.6 var(--ti-font-mono);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--ti-color-raised); }
+
+  &[aria-current='true'] {
+    background: var(--ti-color-selection);
+    color: var(--ti-color-on-selection);
+  }
+}
+.directory__hits {
   color: var(--ti-color-text-secondary);
   font-size: var(--ti-font-size-caption);
-  letter-spacing: 0.01em;
 }
-.directory__filters :deep(.n-form-item) { min-width: 0; margin-bottom: 0; }
-.directory__filters :deep(.n-form-item-label__text) { white-space: normal; }
-.directory__mobile-picker { display: none; }
-.directory__list { min-width: 0; }
-.directory__list :deep(.n-menu-item-content) {
-  min-width: 0;
-  min-height: 40px;
-}
-.directory__list :deep(.n-menu-item-content-header) {
-  overflow: hidden;
-  font-family: var(--ti-font-mono);
-  font-size: var(--ti-font-size-label);
-  text-overflow: ellipsis;
-}
-.directory__list :deep(.n-menu-item-content--selected .n-menu-item-content-header) {
-  color: var(--ti-color-accent-text);
-}
-.directory__empty { padding-block: var(--ti-space-4); }
 .stage {
   min-width: 0;
   padding: var(--ti-space-6);
-  background: var(--ti-color-raised);
 }
-.stage__header {
+.stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ti-space-4);
+}
+.stage__meta { min-width: 0; }
+.stage__group, .stage__members {
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-label);
+}
+.stage__title {
+  margin-block: var(--ti-space-1);
+  font: 500 1.5rem / 1.3 var(--ti-font-mono);
+}
+.views {
+  display: inline-flex;
+  flex: none;
+  gap: var(--ti-space-1);
+  padding: var(--ti-space-1);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-pill);
+  background: var(--ti-color-surface);
+
+  button {
+    min-width: 64px;
+    height: var(--ti-control-height);
+    padding-inline: var(--ti-space-4);
+    border: 0;
+    border-radius: var(--ti-radius-pill);
+    background: none;
+    color: var(--ti-color-text-secondary);
+    font: inherit;
+    font-size: var(--ti-font-size-label);
+    cursor: pointer;
+
+    &:hover { color: var(--ti-color-text); }
+
+    &[aria-pressed='true'] {
+      background: var(--ti-color-selection);
+      color: var(--ti-color-on-selection);
+    }
+  }
+}
+.stage__body {
+  min-width: 0;
+  margin-top: var(--ti-space-5);
+}
+.preview {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-height: 480px;
+  padding: var(--ti-space-8);
+  overflow: auto;
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-control);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--ti-color-canvas);
+}
+.preview__content { min-width: 0; }
+.preview--frame {
+  display: block;
+  height: 560px;
+  padding: 0;
+}
+.preview__tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ti-space-3);
+  margin-top: var(--ti-space-3);
+}
+.code {
+  display: grid;
+  gap: var(--ti-space-4);
+}
+.code__block {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-control);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--ti-color-surface);
+}
+.code__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ti-space-4);
-  min-width: 0;
-  padding-bottom: var(--ti-space-4);
-  border-bottom: 1px solid var(--ti-color-border);
-}
-.stage__title {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  margin: 0;
-  font: 500 var(--ti-font-size-heading) / var(--ti-line-height-heading) var(--ti-font-mono);
-}
-.stage__copy { align-self: flex-end; }
-.stage__tabs { min-width: 0; margin-top: var(--ti-space-3); }
-.stage__tabs :deep(.n-tabs-nav) { min-width: 0; }
-.stage__tabs :deep(.n-tab-pane) { min-width: 0; }
-.stage__tabs :deep(.n-tabs-tab) {
-  min-width: 0;
+  gap: var(--ti-space-3);
   min-height: 44px;
+  padding: 0 var(--ti-space-3) 0 var(--ti-space-4);
+  border-bottom: 1px solid var(--ti-color-border);
+  color: var(--ti-color-text-secondary);
   font-size: var(--ti-font-size-label);
 }
-.stage__preview {
+.code__content {
   display: flex;
-  align-items: center;
-  min-width: 0;
-  min-height: 420px;
+  max-height: 520px;
+  padding: var(--ti-space-4);
   overflow: auto;
-  padding: var(--ti-space-8);
-  border: 1px solid var(--ti-color-border);
-  border-radius: var(--ti-radius-control);
-  corner-shape: var(--ti-corner-shape-control);
-  background: var(--ti-color-canvas);
+  font-size: var(--ti-font-size-label);
 }
-.stage__example { width: 100%; min-width: 0; }
-.stage__source,
-.stage__api,
-.stage__import {
-  min-width: 0;
-  padding-top: var(--ti-space-4);
+.api {
+  display: grid;
+  gap: var(--ti-space-8);
 }
-.stage__code {
-  box-sizing: border-box;
-  max-width: 100%;
-  max-height: 560px;
+.api__note {
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-label);
+}
+.api__name {
+  margin-bottom: var(--ti-space-3);
+  font: 500 var(--ti-font-size-body) / 1.5 var(--ti-font-mono);
+}
+.api__table {
+  max-height: 480px;
   overflow: auto;
-  font-size: var(--ti-font-size-caption);
+
+  code { font-size: var(--ti-font-size-label); }
 }
-.stage__api :deep(.n-data-table) { font-size: var(--ti-font-size-label); }
-.preview-frame {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 520px;
-  border: 1px solid var(--ti-color-border);
-  border-radius: var(--ti-radius-control);
-  corner-shape: var(--ti-corner-shape-control);
-  background: var(--ti-color-canvas);
-}
-@container (max-width: 800px) {
+@container (max-width: 799px) {
   .workbench { grid-template-columns: minmax(0, 1fr); }
   .directory {
     padding: var(--ti-space-4);
     border-right: 0;
     border-bottom: 1px solid var(--ti-color-border);
   }
-  .directory__selects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ti-space-3);
-  }
-  .directory__mobile-picker { display: block; }
-  .directory__list { display: none !important; }
+  .directory__search, .directory__list, .directory__empty { display: none; }
+  .directory__picker { display: grid; }
   .stage { padding: var(--ti-space-4); }
-}
-@media (max-width: 520px) {
-  .workshop { gap: var(--ti-space-5); }
-  .workbench { border-radius: var(--ti-radius-control); corner-shape: var(--ti-corner-shape-control); }
-  .directory__selects { grid-template-columns: minmax(0, 1fr); }
-  .stage__header { align-items: flex-start; flex-direction: column; gap: var(--ti-space-3); }
-  .stage__title { width: 100%; }
-  .stage__header :deep(.n-button) { flex: none; }
-  .stage__preview { min-height: 320px; padding: var(--ti-space-3); }
-  .preview-frame { min-height: 480px; }
-  .stage__tabs :deep(.n-tabs-nav-scroll-content) { min-width: max-content; }
+  .preview:not(.preview--frame) {
+    min-height: 320px;
+    padding: var(--ti-space-4);
+  }
 }
 @media (pointer: coarse) {
-  .directory__filters :deep(.n-input),
-  .directory__filters :deep(.n-base-selection),
-  .directory__list :deep(.n-menu-item-content),
-  .stage__tabs :deep(.n-tabs-tab),
-  :deep(.n-button) {
-    min-height: 44px;
-  }
-  .stage__tabs :deep(.n-tabs-tab) { min-width: 44px; justify-content: center; }
-}
-.directory__list :deep(.n-menu-item-content:focus-visible),
-.stage__tabs :deep(.n-tabs-tab:focus-visible),
-:deep(.n-button:focus-visible) {
-  outline: 2px solid var(--ti-color-focus);
-  outline-offset: 2px;
+  .directory__item { min-height: 44px; }
 }
 </style>

@@ -3,5 +3,8 @@ import { NP } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NP>{{ $t('examples.NP.paragraph') }}</NP>
+  <div style="max-width: 560px">
+    <NP>{{ $t('examples.NP.synopsis') }}</NP>
+    <NP depth="3">{{ $t('examples.NP.schedule') }}</NP>
+  </div>
 </template>

@@ -1,20 +1,42 @@
 <script setup lang="ts">
-import { NInfiniteScroll, NP } from '@teal-ink/vue'
-import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { NInfiniteScroll, NText } from '@teal-ink/vue'
+import { ref } from 'vue'
 
-const { t } = useI18n({ useScope: 'global' })
-const count = ref(12)
-const rows = computed(() => Array.from({ length: count.value }, (_, index) => t('examples.NInfiniteScroll.activity', { number: index + 1 })))
+const cities = ['dali', 'hangzhou', 'chengdu', 'xiamen', 'harbin']
+const total = 30
+const count = ref(8)
+
+function loadMore() {
+  count.value = Math.min(count.value + 6, total)
+}
 </script>
 
 <template>
-  <NInfiniteScroll style="height: 210px" :distance="24"
-    :scrollbar-props="{ contentStyle: { padding: '8px 12px' } }" @load="() => void (count = Math.min(count + 3, 24))">
-    <NP v-for="row in rows" :key="row" class="row">{{ row }}</NP>
+  <NInfiniteScroll
+    :distance="24"
+    style="max-width: 420px; height: 240px"
+    @load="loadMore"
+  >
+    <div v-for="index in count" :key="index" class="letter">
+      <NText>{{ $t('examples.NInfiniteScroll.letter', { number: index }) }}</NText>
+      <NText depth="3">{{ $t(`examples.NInfiniteScroll.cities.${cities[index % cities.length]}`) }}</NText>
+    </div>
+    <NText v-if="count === total" depth="3" class="end">{{ $t('examples.NInfiniteScroll.end') }}</NText>
   </NInfiniteScroll>
 </template>
 
-<style scoped lang="scss">
-.row { margin: 0; padding: 8px 4px; border-bottom: 1px solid var(--ti-color-border); }
+<style scoped>
+.letter {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ti-space-4);
+  padding: var(--ti-space-3) var(--ti-space-1);
+  border-bottom: 1px solid var(--ti-color-border-subtle);
+}
+
+.end {
+  display: block;
+  padding: var(--ti-space-3) var(--ti-space-1);
+  text-align: center;
+}
 </style>

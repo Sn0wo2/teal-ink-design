@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { NFlex, NSpin, NText, TiButton, TiCard } from '@teal-ink/vue'
+import { NButton, NFlex, NSpin, NText, TiCard } from '@teal-ink/vue'
 import { ref } from 'vue'
 
-const spinning = ref(true)
+const rendering = ref(true)
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NSpin :show="spinning" :description="$t('examples.NSpin.description')">
-      <TiCard :title="$t('examples.NSpin.title')" :style="{ minHeight: '100px' }">
-        <NText>{{ $t('examples.NSpin.content') }}</NText>
+  <NFlex vertical align="start" :size="16" style="max-width: 420px">
+    <NSpin :show="rendering" :description="$t('examples.NSpin.rendering')" style="width: 100%">
+      <TiCard :title="$t('examples.NSpin.title')">
+        <NText depth="3">{{ $t('examples.NSpin.details') }}</NText>
       </TiCard>
     </NSpin>
-    <TiButton variant="secondary" @click="spinning = !spinning">
-      {{ spinning ? $t('examples.NSpin.show') : $t('examples.NSpin.refresh') }}
-    </TiButton>
+    <NButton size="small" @click="rendering = !rendering">
+      {{ rendering ? $t('examples.NSpin.show') : $t('examples.NSpin.render') }}
+    </NButton>
   </NFlex>
 </template>

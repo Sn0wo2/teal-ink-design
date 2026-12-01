@@ -1,16 +1,29 @@
 <script setup lang="ts">
-import { NFlex, TiButton, useMessage } from '@teal-ink/vue'
+import { NButton, NFlex, useMessage } from '@teal-ink/vue'
 import { useI18n } from 'vue-i18n'
 
-const message = useMessage()
 const { t } = useI18n({ useScope: 'global' })
+const message = useMessage()
+
+function exportBook() {
+  message.loading(t('examples.NMessageProvider.exporting'), {
+    duration: 1600,
+    onLeave: () => message.success(t('examples.NMessageProvider.exported')),
+  })
+}
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NFlex>
-      <TiButton variant="primary" @click="message.success(t('examples.MessageProviderActions.saved'))">{{ t('examples.MessageProviderActions.success') }}</TiButton>
-      <TiButton variant="secondary" @click="message.info(t('examples.MessageProviderActions.draft'))">{{ t('examples.MessageProviderActions.hint') }}</TiButton>
-    </NFlex>
+  <NFlex>
+    <NButton @click="message.success(t('examples.NMessageProvider.saved'))">
+      {{ t('examples.NMessageProvider.save') }}
+    </NButton>
+    <NButton @click="message.info(t('examples.NMessageProvider.editing'))">
+      {{ t('examples.NMessageProvider.who') }}
+    </NButton>
+    <NButton @click="message.warning(t('examples.NMessageProvider.typos'))">
+      {{ t('examples.NMessageProvider.spellcheck') }}
+    </NButton>
+    <NButton @click="exportBook">{{ t('examples.NMessageProvider.export') }}</NButton>
   </NFlex>
 </template>

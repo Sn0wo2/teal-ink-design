@@ -1,18 +1,36 @@
 <script setup lang="ts">
-import { NFlex, TiButton, useNotification } from '@teal-ink/vue'
+import { NButton, NFlex, useNotification } from '@teal-ink/vue'
+import { h } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const notification = useNotification()
 const { t } = useI18n({ useScope: 'global' })
+const notification = useNotification()
+
+function replyArrived() {
+  const reply = notification.info({
+    title: t('examples.NNotificationProvider.replyTitle'),
+    content: t('examples.NNotificationProvider.replyContent'),
+    meta: t('examples.NNotificationProvider.replyMeta'),
+    action: () =>
+      h(NButton, { text: true, type: 'primary', onClick: () => reply.destroy() }, () =>
+        t('examples.NNotificationProvider.markRead'),
+      ),
+  })
+}
+
+function backupDone() {
+  notification.success({
+    title: t('examples.NNotificationProvider.backupTitle'),
+    content: t('examples.NNotificationProvider.backupContent'),
+    duration: 4000,
+    keepAliveOnHover: true,
+  })
+}
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <TiButton
-      variant="primary"
-      @click="notification.success({ title: t('examples.NotificationProviderActions.title'), content: t('examples.NotificationProviderActions.content'), duration: 3000 })"
-    >
-      {{ t('examples.NotificationProviderActions.send') }}
-    </TiButton>
+  <NFlex>
+    <NButton @click="replyArrived">{{ t('examples.NNotificationProvider.reply') }}</NButton>
+    <NButton @click="backupDone">{{ t('examples.NNotificationProvider.backup') }}</NButton>
   </NFlex>
 </template>

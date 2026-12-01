@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { NButton, NCollapseTransition, NFlex, TiCard } from '@teal-ink/vue'
-import { ref } from 'vue'
+import { NButton, NCollapseTransition, NFlex } from '@teal-ink/vue'
+import { ref, useId } from 'vue'
 
-const visible = ref(true)
+const id = useId()
+const open = ref(false)
+const beats = ['dawn', 'steps', 'river', 'bell']
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NButton size="small" @click="visible = !visible">
-      {{ visible ? $t('examples.NCollapseTransition.hide') : $t('examples.NCollapseTransition.show') }}
+  <NFlex vertical align="start" :size="12" style="max-width: 480px">
+    <NButton :aria-expanded="open" :aria-controls="id" @click="open = !open">
+      {{ open ? $t('examples.NCollapseTransition.hide') : $t('examples.NCollapseTransition.show') }}
     </NButton>
-    <NCollapseTransition :show="visible">
-      <TiCard size="small">{{ $t('examples.NCollapseTransition.content') }}</TiCard>
+    <NCollapseTransition :show="open" display-directive="show">
+      <ol :id="id" class="outline">
+        <li v-for="beat in beats" :key="beat">{{ $t(`examples.NCollapseTransition.beats.${beat}`) }}</li>
+      </ol>
     </NCollapseTransition>
   </NFlex>
 </template>
+
+<style scoped>
+.outline {
+  margin: 0;
+  padding: var(--ti-space-4) var(--ti-space-5) var(--ti-space-4) var(--ti-space-10);
+  border-radius: var(--ti-radius-surface);
+  background: var(--ti-color-surface);
+}
+</style>

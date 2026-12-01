@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import { NFlex, NPopselect, NText, TiButton } from '@teal-ink/vue'
+import { NButton, NFlex, NPopselect, NText } from '@teal-ink/vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const show = ref(false)
-const value = ref<string | null>('paper')
 const { t } = useI18n({ useScope: 'global' })
-const options = computed(() => [
-  { label: t('examples.NPopselect.paper'), value: 'paper' },
-  { label: t('examples.NPopselect.ink'), value: 'ink' },
-  { label: t('examples.NPopselect.primary'), value: 'primary' },
-])
+const audience = ref('subscribers')
+const options = computed(() =>
+  ['everyone', 'subscribers', 'earlyReaders'].map((value) => {
+    return { value, label: t(`examples.NPopselect.audiences.${value}`) }
+  }),
+)
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NText aria-live="polite">{{ t('examples.NPopselect.current', { label: options.find((option) => option.value === value)?.label }) }}</NText>
-    <NPopselect
-      v-model:show="show"
-      v-model:value="value"
-      :options="options"
-      trigger="click"
-    >
-      <TiButton variant="secondary">{{ t('examples.NPopselect.button') }}　⌄</TiButton>
+  <NFlex align="center" :size="12">
+    <NText depth="3">{{ t('examples.NPopselect.label') }}</NText>
+    <NPopselect v-model:value="audience" :options="options" trigger="click">
+      <NButton>{{ t(`examples.NPopselect.audiences.${audience}`) }}</NButton>
     </NPopselect>
   </NFlex>
 </template>

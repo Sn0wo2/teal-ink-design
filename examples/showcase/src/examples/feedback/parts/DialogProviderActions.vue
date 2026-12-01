@@ -1,26 +1,35 @@
 <script setup lang="ts">
-import { NFlex, TiButton, useDialog } from '@teal-ink/vue'
+import { NButton, NFlex, useDialog, useMessage } from '@teal-ink/vue'
 import { useI18n } from 'vue-i18n'
 
-const dialog = useDialog()
 const { t } = useI18n({ useScope: 'global' })
+const dialog = useDialog()
+const message = useMessage()
+
+function archive() {
+  dialog.warning({
+    title: t('examples.NDialogProvider.archiveTitle'),
+    content: t('examples.NDialogProvider.archiveContent'),
+    positiveText: t('examples.NDialogProvider.archive'),
+    negativeText: t('examples.NDialogProvider.cancel'),
+    onPositiveClick: () => {
+      message.success(t('examples.NDialogProvider.archived'))
+    },
+  })
+}
+
+function explain() {
+  dialog.info({
+    title: t('examples.NDialogProvider.aboutTitle'),
+    content: t('examples.NDialogProvider.aboutContent'),
+    positiveText: t('examples.NDialogProvider.gotIt'),
+  })
+}
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NFlex>
-      <TiButton
-        variant="primary"
-        @click="dialog.info({ title: t('examples.DialogProviderActions.infoTitle'), content: t('examples.DialogProviderActions.infoContent'), positiveText: t('examples.DialogProviderActions.understood') })"
-      >
-        {{ t('examples.DialogProviderActions.info') }}
-      </TiButton>
-      <TiButton
-        variant="secondary"
-        @click="dialog.warning({ title: t('examples.DialogProviderActions.archiveTitle'), content: t('examples.DialogProviderActions.archiveContent'), positiveText: t('examples.DialogProviderActions.archive'), negativeText: t('examples.DialogProviderActions.cancel') })"
-      >
-        {{ t('examples.DialogProviderActions.confirm') }}
-      </TiButton>
-    </NFlex>
+  <NFlex>
+    <NButton @click="archive">{{ t('examples.NDialogProvider.archiveButton') }}</NButton>
+    <NButton secondary @click="explain">{{ t('examples.NDialogProvider.aboutButton') }}</NButton>
   </NFlex>
 </template>

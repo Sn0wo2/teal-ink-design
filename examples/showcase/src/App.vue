@@ -47,13 +47,10 @@ watchEffect(() => {
 <style lang="scss">
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: 96px;
   scrollbar-color: var(--ti-color-border) var(--ti-color-canvas);
 }
-
-html[data-ti-theme] {
-  background: var(--ti-color-canvas);
-}
+html[data-ti-theme] { background: var(--ti-color-canvas); }
 body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -68,12 +65,9 @@ body {
   height: 100%;
   background: currentColor;
   mask: var(--icon) center / contain no-repeat;
-  -webkit-mask: var(--icon) center / contain no-repeat;
 }
 
-@media (max-width: 700px) {
-  html {
-    scroll-padding-top: 130px;
-  }
+@media (max-width: 720px) {
+  html { scroll-padding-top: var(--ti-space-4); }
 }
 </style>

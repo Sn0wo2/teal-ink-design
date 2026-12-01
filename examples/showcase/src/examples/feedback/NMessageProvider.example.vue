@@ -4,7 +4,7 @@ import MessageProviderActions from './parts/MessageProviderActions.vue'
 </script>
 
 <template>
-  <NMessageProvider>
+  <NMessageProvider :max="3" keep-alive-on-hover>
     <MessageProviderActions />
   </NMessageProvider>
 </template>

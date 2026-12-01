@@ -1,24 +1,57 @@
 <script setup lang="ts">
-import { type DataTableColumns, NDataTable } from '@teal-ink/vue'
-import { computed } from 'vue'
+import { type DataTableColumns, NDataTable, TiTag } from '@teal-ink/vue'
+import { computed, h } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n({ useScope: 'global' })
-const data = computed(() => [
-  { id: 1, name: t('examples.NDataTable.avatar'), category: t('examples.NDataTable.media'), updated: t('examples.NDataTable.today') },
-  { id: 2, name: t('examples.NDataTable.calendar'), category: t('examples.NDataTable.date'), updated: t('examples.NDataTable.today') },
-  { id: 3, name: t('examples.NDataTable.dataTable'), category: t('examples.NDataTable.data'), updated: t('examples.NDataTable.yesterday') },
-  { id: 4, name: t('examples.NDataTable.tree'), category: t('examples.NDataTable.navigation'), updated: t('examples.NDataTable.yesterday') },
-])
-type Row = typeof data.value[number]
+const { t, locale } = useI18n({ useScope: 'global' })
+const tones = {
+  draft: 'neutral',
+  review: 'info',
+  copyediting: 'warning',
+  scheduled: 'accent',
+  published: 'success',
+} as const
+interface Manuscript {
+  id: string
+  author: string
+  status: keyof typeof tones
+  words: number
+}
+const manuscripts: Manuscript[] = [
+  { id: 'ferry12', author: 'linQing', status: 'copyediting', words: 4820 },
+  { id: 'ferry13', author: 'linQing', status: 'draft', words: 1960 },
+  { id: 'well', author: 'linQing', status: 'scheduled', words: 2310 },
+  { id: 'zine7', author: 'suWan', status: 'review', words: 6400 },
+  { id: 'pines', author: 'linQing', status: 'published', words: 1870 },
+  { id: 'foreword', author: 'suWan', status: 'published', words: 1250 },
+]
 
-const columns = computed<DataTableColumns<Row>>(() => [
-  { title: t('examples.NDataTable.name'), key: 'name', sorter: 'default' },
-  { title: t('examples.NDataTable.category'), key: 'category' },
-  { title: t('examples.NDataTable.updated'), key: 'updated' },
+const columns = computed<DataTableColumns<Manuscript>>(() => [
+  { title: t('examples.NDataTable.title'), key: 'id', render: (row) => t(`examples.NDataTable.rows.${row.id}.title`) },
+  { title: t('examples.NDataTable.author'), key: 'author', render: (row) => t(`examples.NDataTable.people.${row.author}`) },
+  {
+    title: t('examples.NDataTable.status'),
+    key: 'status',
+    render: (row) =>
+      h(TiTag, { tone: tones[row.status], size: 'small' }, () => t(`examples.NDataTable.statuses.${row.status}`)),
+  },
+  {
+    title: t('examples.NDataTable.words'),
+    key: 'words',
+    align: 'right',
+    sorter: (a, b) => a.words - b.words,
+    render: (row) => row.words.toLocaleString(locale.value),
+  },
+  { title: t('examples.NDataTable.updated'), key: 'updated', render: (row) => t(`examples.NDataTable.rows.${row.id}.updated`) },
 ])
 </script>
 
 <template>
-  <NDataTable :columns="columns" :data="data" :row-key="(row: Row) => row.id" :pagination="{ pageSize: 2 }" striped />
+  <NDataTable
+    :columns="columns"
+    :data="manuscripts"
+    :row-key="(row: Manuscript) => row.id"
+    :pagination="{ pageSize: 4 }"
+    :scroll-x="640"
+  />
 </template>

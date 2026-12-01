@@ -1,0 +1,281 @@
+{
+  "en": {
+    "NAffix": {
+      "hint": "Scroll the excerpt. The chapter title stays pinned at the top.",
+      "chapter": "Chapter 12 · The fog rolls in",
+      "paragraphs": {
+        "dawn": "The fog came up from the water before dawn, as it did every December. By the time the first bell rang, the far bank was only a guess.",
+        "steps": "The schoolteacher was already waiting on the stone steps, holding her bag against her chest as if the fog might take that too.",
+        "coins": "She paid with two coins, still warm from her pocket. Old Zhou dropped them into the tin without looking and untied the boat by feel.",
+        "river": "Halfway across, the oars went quiet. There was no bank ahead and none behind, only the water and, far off, someone ringing the bell again."
+      }
+    },
+    "NAnchor": {
+      "well": {
+        "title": "The old well",
+        "body": "Every house on our lane drew water from the same well. We learned the neighbors’ news there long before we learned to read."
+      },
+      "tea": {
+        "title": "Tea at four",
+        "body": "At four o’clock my grandmother put down whatever she was doing. The kettle went on, and for twenty minutes the hills could wait."
+      },
+      "pines": {
+        "title": "Pines after rain",
+        "body": "After a night of rain the pines smell like a new book. I take the long way to the post office just to walk past them."
+      },
+      "snow": {
+        "title": "First snow, late",
+        "body": "The snow came a month late that year and stayed for a single night, but the children talked about it until spring."
+      }
+    },
+    "NBackTop": {
+      "label": "Back to the top",
+      "chapters": {
+        "ferryman": "The ferryman",
+        "coins": "Two coins for the crossing",
+        "flood": "The flood of 1986",
+        "persimmons": "Persimmons on the roof",
+        "teacher": "A teacher from the city",
+        "lastBoat": "The last boat",
+        "bridge": "Talk of a bridge",
+        "letters": "Letters across the river",
+        "bell": "The ferry bell",
+        "son": "Old Zhou’s son",
+        "eve": "The night before",
+        "fog": "The fog rolls in"
+      }
+    },
+    "NBreadcrumb": {
+      "studio": "North Bank Studio",
+      "ferry": "The Ferry in Fog",
+      "partTwo": "Part two: The crossing",
+      "chapter": "Chapter 12: The fog rolls in"
+    },
+    "NDropdown": {
+      "button": "Chapter actions",
+      "actions": {
+        "pin": "Pin to top",
+        "duplicate": "Duplicate",
+        "move": "Move to",
+        "partOne": "Part one: The river",
+        "partTwo": "Part two: The crossing",
+        "archive": "Archive"
+      },
+      "done": {
+        "pin": "Chapter 12 pinned to the top of your drafts",
+        "duplicate": "Made a copy of chapter 12",
+        "partOne": "Moved chapter 12 to part one",
+        "archive": "Chapter 12 archived"
+      }
+    },
+    "NMenu": {
+      "writing": "Writing",
+      "drafts": "Drafts",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "readers": "Readers",
+      "subscribers": "Subscribers",
+      "letters": "Reader letters",
+      "settings": "Studio settings"
+    },
+    "NPageHeader": {
+      "studio": "North Bank Studio",
+      "works": "Works",
+      "title": "The Ferry in Fog",
+      "subtitle": "A serial novel by Lin Qing",
+      "share": "Share",
+      "newChapter": "New chapter",
+      "chapters": "Chapters",
+      "words": "Words",
+      "subscribers": "Subscribers",
+      "next": "Chapter 12 goes out on Friday, December 4."
+    },
+    "NPagination": {
+      "range": "Subscribers {from}–{to} of {total}"
+    },
+    "NSteps": {
+      "back": "Back",
+      "next": "Next step",
+      "draft": { "title": "Draft", "description": "4,820 words" },
+      "edit": { "title": "Edit", "description": "Notes from Su Wan" },
+      "copyedit": { "title": "Copyedit", "description": "2 open queries" },
+      "publish": { "title": "Send", "description": "Dec 4 at 8:30" }
+    },
+    "NTab": {
+      "filters": {
+        "all": "All",
+        "draft": "Drafts",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "statuses": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "pieces": {
+        "ferry13": "Chapter 13: Low water",
+        "tea": "Tea at four",
+        "ferry12": "Chapter 12: The fog rolls in",
+        "pines": "Pines after rain",
+        "foreword": "Foreword to Letters from the Hills"
+      }
+    },
+    "NTabs": {
+      "text": "Text",
+      "notes": "Notes",
+      "history": "History",
+      "excerpt": "Old Zhou had rowed the crossing for forty years, and in all that time nobody had asked him where the fog went in the afternoons.",
+      "notesList": {
+        "suWan": { "author": "Su Wan · Editor", "text": "Lovely last line. Could the bell come back here?" },
+        "luChuan": {
+          "author": "Lu Chuan · Copyeditor",
+          "text": "Chapter 3 says thirty-nine years. Which one is right?"
+        }
+      },
+      "versions": {
+        "v4": { "label": "Version 4 · Lin Qing", "time": "Today at 9:40" },
+        "v3": { "label": "Version 3 · Su Wan", "time": "Nov 28" },
+        "v2": { "label": "Version 2 · Lin Qing", "time": "Nov 24" }
+      }
+    }
+  },
+  "zh-CN": {
+    "NAffix": {
+      "hint": "滚动这段节选，章节标题会固定在顶部。",
+      "chapter": "第十二章 · 起雾",
+      "paragraphs": {
+        "dawn": "天还没亮，雾就从水面上来了，每年十二月都是这样。等头一声钟响，对岸已经只能靠猜。",
+        "steps": "女教师早已等在石阶上，把包紧紧抱在胸前，好像雾连它也要带走。",
+        "coins": "她付了两枚硬币，还带着口袋里的温度。老周看也不看，丢进铁盒，凭手感解开了缆绳。",
+        "river": "船到江心，桨声停了。前面没有岸，后面也没有，只有水声，和远处又一次敲响的钟。"
+      }
+    },
+    "NAnchor": {
+      "well": {
+        "title": "老井",
+        "body": "巷子里家家户户都从同一口井打水。我们还没学会认字，就先在井边听来了邻居家的消息。"
+      },
+      "tea": {
+        "title": "四点钟的茶",
+        "body": "一到四点，外婆就放下手里的活。水壶烧上，接下来的二十分钟，山也只好等着。"
+      },
+      "pines": {
+        "title": "雨后松林",
+        "body": "下了一夜雨，松林闻起来像一本新书。我宁愿绕远路去邮局，只为从那里走过。"
+      },
+      "snow": {
+        "title": "迟来的初雪",
+        "body": "那年的雪晚来了一个月，只待了一夜，孩子们却一直念叨到开春。"
+      }
+    },
+    "NBackTop": {
+      "label": "回到顶部",
+      "chapters": {
+        "ferryman": "摆渡人",
+        "coins": "过江的两枚硬币",
+        "flood": "1986 年的大水",
+        "persimmons": "屋顶上的柿子",
+        "teacher": "城里来的老师",
+        "lastBoat": "末班船",
+        "bridge": "要修桥的传言",
+        "letters": "隔江的信",
+        "bell": "渡口的钟",
+        "son": "老周的儿子",
+        "eve": "前一夜",
+        "fog": "起雾"
+      }
+    },
+    "NBreadcrumb": {
+      "studio": "北岸工作室",
+      "ferry": "《雾中渡口》",
+      "partTwo": "第二部 · 渡",
+      "chapter": "第十二章 · 起雾"
+    },
+    "NDropdown": {
+      "button": "章节操作",
+      "actions": {
+        "pin": "置顶",
+        "duplicate": "创建副本",
+        "move": "移动到",
+        "partOne": "第一部 · 江上",
+        "partTwo": "第二部 · 渡",
+        "archive": "归档"
+      },
+      "done": {
+        "pin": "第 12 章已置顶到草稿列表",
+        "duplicate": "已创建第 12 章的副本",
+        "partOne": "已将第 12 章移到第一部",
+        "archive": "第 12 章已归档"
+      }
+    },
+    "NMenu": {
+      "writing": "写作",
+      "drafts": "草稿",
+      "scheduled": "已排期",
+      "published": "已发布",
+      "readers": "读者",
+      "subscribers": "订阅读者",
+      "letters": "读者来信",
+      "settings": "工作室设置"
+    },
+    "NPageHeader": {
+      "studio": "北岸工作室",
+      "works": "作品",
+      "title": "雾中渡口",
+      "subtitle": "林青的连载小说",
+      "share": "分享",
+      "newChapter": "新建章节",
+      "chapters": "章节",
+      "words": "字数",
+      "subscribers": "订阅读者",
+      "next": "第 12 章将于 12 月 4 日（周五）发出。"
+    },
+    "NPagination": {
+      "range": "第 {from}–{to} 位，共 {total} 位订阅读者"
+    },
+    "NSteps": {
+      "back": "上一步",
+      "next": "下一步",
+      "draft": { "title": "初稿", "description": "4,820 字" },
+      "edit": { "title": "编辑", "description": "苏晚的修改意见" },
+      "copyedit": { "title": "校对", "description": "还有 2 处疑问" },
+      "publish": { "title": "发送", "description": "12 月 4 日 8:30" }
+    },
+    "NTab": {
+      "filters": {
+        "all": "全部",
+        "draft": "草稿",
+        "scheduled": "已排期",
+        "published": "已发布"
+      },
+      "statuses": {
+        "draft": "草稿",
+        "scheduled": "已排期",
+        "published": "已发布"
+      },
+      "pieces": {
+        "ferry13": "第十三章 · 枯水",
+        "tea": "四点钟的茶",
+        "ferry12": "第十二章 · 起雾",
+        "pines": "雨后松林",
+        "foreword": "《山间来信》序"
+      }
+    },
+    "NTabs": {
+      "text": "正文",
+      "notes": "批注",
+      "history": "历史版本",
+      "excerpt": "老周在这个渡口摆了四十年船，这么多年里，从来没有人问过他，下午的雾都去了哪里。",
+      "notesList": {
+        "suWan": { "author": "苏晚 · 编辑", "text": "最后一句很好。钟声能在这里再出现一次吗？" },
+        "luChuan": { "author": "陆川 · 校对", "text": "第 3 章写的是三十九年，以哪个为准？" }
+      },
+      "versions": {
+        "v4": { "label": "第 4 版 · 林青", "time": "今天 9:40" },
+        "v3": { "label": "第 3 版 · 苏晚", "time": "11 月 28 日" },
+        "v2": { "label": "第 2 版 · 林青", "time": "11 月 24 日" }
+      }
+    }
+  }
+}

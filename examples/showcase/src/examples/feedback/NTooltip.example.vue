@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { NFlex, NTooltip, TiButton } from '@teal-ink/vue'
-import { ref } from 'vue'
-
-const show = ref(false)
+import { NButton, NFlex, NText, NTooltip } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NTooltip v-model:show="show" trigger="click">
+  <NFlex align="center" :size="16">
+    <NTooltip>
       <template #trigger>
-        <TiButton variant="secondary">{{ $t('examples.NTooltip.button') }}</TiButton>
+        <NText class="hint">{{ $t('examples.NTooltip.readingTime') }}</NText>
       </template>
-      {{ $t('examples.NTooltip.content') }}
+      {{ $t('examples.NTooltip.readingTimeTip') }}
+    </NTooltip>
+    <NTooltip placement="bottom">
+      <template #trigger>
+        <span>
+          <NButton type="primary" disabled>{{ $t('examples.NTooltip.publish') }}</NButton>
+        </span>
+      </template>
+      {{ $t('examples.NTooltip.publishTip') }}
     </NTooltip>
   </NFlex>
 </template>
+
+<style scoped>
+.hint {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+  cursor: help;
+}
+</style>

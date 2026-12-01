@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { NA, NFlex, NP } from '@teal-ink/vue'
-import { useId } from 'vue'
-
-const targetId = useId()
+import { NA, NP } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NA :href="`#${targetId}`">{{ $t('examples.NA.open') }}</NA>
-    <NP :id="targetId">{{ $t('examples.NA.content') }}</NP>
-  </NFlex>
+  <NP style="max-width: 560px">
+    <i18n-t keypath="examples.NA.sentence">
+      <template #archive>
+        <NA href="https://example.com/archive" target="_blank" rel="noopener">{{ $t('examples.NA.archive') }}</NA>
+      </template>
+      <template #preferences>
+        <NA href="https://example.com/preferences" target="_blank" rel="noopener">
+          {{ $t('examples.NA.preferences') }}
+        </NA>
+      </template>
+    </i18n-t>
+  </NP>
 </template>

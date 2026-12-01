@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { NCollapse, NCollapseItem } from '@teal-ink/vue'
+import { NCollapse, NCollapseItem, NText } from '@teal-ink/vue'
+
+const questions = ['schedule', 'archive', 'shipping']
 </script>
 
 <template>
-  <NCollapse :default-expanded-names="['shipping']">
-    <NCollapseItem :title="$t('examples.NCollapse.shipping')" name="shipping">{{ $t('examples.NCollapse.shippingContent') }}</NCollapseItem>
-    <NCollapseItem :title="$t('examples.NCollapse.returns')" name="returns">{{ $t('examples.NCollapse.returnsContent') }}</NCollapseItem>
+  <NCollapse accordion default-expanded-names="schedule" style="max-width: 560px">
+    <NCollapseItem
+      v-for="question in questions"
+      :key="question"
+      :name="question"
+      :title="$t(`examples.NCollapse.${question}.title`)"
+    >
+      <NText>{{ $t(`examples.NCollapse.${question}.answer`) }}</NText>
+    </NCollapseItem>
   </NCollapse>
 </template>

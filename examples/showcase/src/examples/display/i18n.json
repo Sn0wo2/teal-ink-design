@@ -1,0 +1,436 @@
+{
+  "en": {
+    "NAvatar": {
+      "portrait": "Portrait of Lin Qing",
+      "initial": "LQ",
+      "studio": "NB",
+      "reviewers": "{count} early readers on chapter 12"
+    },
+    "NBadge": {
+      "letters": "Reader letters",
+      "comments": "Comments",
+      "proofs": "Proofs",
+      "chapter": "Chapter 12",
+      "new": "New"
+    },
+    "NCalendar": {
+      "events": {
+        "chapter12": "Chapter 12 goes out",
+        "proofs": "Printer’s proofs due",
+        "chapter13": "Chapter 13 goes out",
+        "ships": "Books ship"
+      }
+    },
+    "NCarousel": {
+      "ferry": {
+        "kind": "Serial novel · Chapter 12 on Dec 4",
+        "title": "The Ferry in Fog",
+        "blurb": "A ferryman, a river town and the fog that keeps what it takes."
+      },
+      "hills": {
+        "kind": "Essays · 500 copies",
+        "title": "Letters from the Hills",
+        "blurb": "Twelve letters written at a kitchen table, one for each month."
+      },
+      "zine": {
+        "kind": "Poetry zine · Issue 7",
+        "title": "Night Crossing",
+        "blurb": "Short poems for the walk home, out every season."
+      }
+    },
+    "NCountdown": {
+      "label": "Submissions for issue 8 close in",
+      "pause": "Pause",
+      "resume": "Resume"
+    },
+    "NDataTable": {
+      "title": "Title",
+      "author": "Author",
+      "status": "Status",
+      "words": "Words",
+      "updated": "Updated",
+      "people": {
+        "linQing": "Lin Qing",
+        "suWan": "Su Wan"
+      },
+      "statuses": {
+        "draft": "Draft",
+        "review": "In review",
+        "copyediting": "Copyediting",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "rows": {
+        "ferry12": { "title": "Chapter 12: The fog rolls in", "updated": "2 hours ago" },
+        "ferry13": { "title": "Chapter 13: Low water", "updated": "Just now" },
+        "well": { "title": "The old well", "updated": "Yesterday" },
+        "zine7": { "title": "Night Crossing, issue 7", "updated": "Nov 28" },
+        "pines": { "title": "Pines after rain", "updated": "Nov 20" },
+        "foreword": { "title": "Foreword to Letters from the Hills", "updated": "Nov 12" }
+      }
+    },
+    "NDescriptions": {
+      "title": "Letters from the Hills",
+      "author": { "label": "Author", "value": "Lin Qing" },
+      "editor": { "label": "Editor", "value": "Su Wan" },
+      "format": { "label": "Format", "value": "Paperback, 130 × 184 mm" },
+      "pages": { "label": "Pages", "value": "248" },
+      "printRun": { "label": "Print run", "value": "500 numbered copies" },
+      "release": { "label": "Ships", "value": "Dec 23, 2026" }
+    },
+    "NEllipsis": {
+      "synopsis": "Synopsis",
+      "synopsisText": "Old Zhou has rowed the same crossing for forty years. When a schoolteacher from the city starts taking the first boat every morning and never the last one back, the town begins to talk, and the fog lifts a little later each day.",
+      "letters": "Latest reader letters",
+      "subjects": {
+        "ferry": "Re: chapter 9. I missed my stop because of that last page and I’m not even sorry",
+        "ending": "Please don’t let the schoolteacher leave on the last boat, I’ve worried about her all week",
+        "map": "Is there a real town behind the ferry? I think I saw that bell tower on a trip in 2019"
+      }
+    },
+    "NEquation": {
+      "legend": "Reading time t in minutes for a chapter of w words, at 250 words per minute",
+      "example": "Chapter 12:"
+    },
+    "NGradientText": {
+      "masthead": "Stories worth slowing down for"
+    },
+    "NHeatmap": {
+      "label": "Writing days, September to November 2026"
+    },
+    "NHighlight": {
+      "query": "fog",
+      "placeholder": "Find in chapter",
+      "passage": "The fog came in before dawn. By noon it had swallowed the ferry, and Old Zhou talked about the fog the way other men talk about their children."
+    },
+    "NIcon": {
+      "title": "Print edition",
+      "detail": "Letters from the Hills ships Dec 23"
+    },
+    "NImage": {
+      "caption": "Cover sketches by Xu Ran. Click one to compare them full size.",
+      "alt": {
+        "river": "Sketch of hills above the river at noon",
+        "ferryman": "Sketch of Old Zhou",
+        "dusk": "Sketch of the crossing at dusk"
+      }
+    },
+    "NImagePreview": {
+      "alt": "Cover proof for Letters from the Hills",
+      "title": "Cover proof, version 3",
+      "detail": "Sent by Xu Ran this morning",
+      "open": "View full size"
+    },
+    "NInfiniteScroll": {
+      "letter": "Reader letter {number}",
+      "end": "That’s every letter so far",
+      "cities": {
+        "dali": "Dali",
+        "hangzhou": "Hangzhou",
+        "chengdu": "Chengdu",
+        "xiamen": "Xiamen",
+        "harbin": "Harbin"
+      }
+    },
+    "NLog": {
+      "prepare": "Preparing the chapter 11 newsletter",
+      "render": "Rendered web and email versions",
+      "send": "Sent to 1,286 subscribers",
+      "bounce": "3 addresses bounced and were paused",
+      "opened": "400 opens so far",
+      "replies": "12 replies forwarded to Su Wan"
+    },
+    "NMarquee": {
+      "quotes": {
+        "daiLin": "“I missed my stop because of chapter 9.” Dai Lin",
+        "hanBo": "“Old Zhou feels like someone I used to know.” Han Bo",
+        "shenHe": "“I read the fog chapter twice, the second time slowly.” Shen He"
+      }
+    },
+    "NQrCode": {
+      "title": "Scan to subscribe",
+      "detail": "New chapters by email every other Friday. Free, and easy to leave."
+    },
+    "NStatistic": {
+      "subscribers": "Subscribers",
+      "openRate": "Open rate",
+      "words": "Words this month"
+    },
+    "NTable": {
+      "stage": "Stage",
+      "owner": "Owner",
+      "due": "Due",
+      "stages": {
+        "copyedit": { "name": "Copyedit", "owner": "Lu Chuan", "due": "Dec 2" },
+        "cover": { "name": "Final cover", "owner": "Xu Ran", "due": "Dec 5" },
+        "proofs": { "name": "Printer’s proofs", "owner": "Su Wan", "due": "Dec 11" },
+        "delivery": { "name": "Ship to readers", "owner": "Lin Qing", "due": "Dec 23" }
+      }
+    },
+    "NTag": {
+      "draft": "Draft",
+      "review": "In review",
+      "copyediting": "Copyediting",
+      "published": "Published",
+      "returned": "Returned",
+      "city": "Near Hangzhou",
+      "topics": {
+        "fiction": "Fiction",
+        "essays": "Essays",
+        "poetry": "Poetry"
+      }
+    },
+    "NTime": {
+      "edited": "Last edited",
+      "published": "Chapter 11 published",
+      "next": "Next newsletter"
+    },
+    "NTimeline": {
+      "draft": { "title": "Draft finished", "content": "Lin Qing sent in 4,820 words" },
+      "notes": { "title": "Editor’s notes", "content": "Su Wan suggested opening on the riverbank" },
+      "copyedit": { "title": "Copyediting", "content": "Lu Chuan left 2 queries about dates" },
+      "scheduled": { "title": "Scheduled", "content": "Goes out with the next newsletter" }
+    },
+    "NTree": {
+      "ferry": "The Ferry in Fog",
+      "partOne": "Part one: The river",
+      "partTwo": "Part two: The crossing",
+      "chapter": "Chapter {chapter}",
+      "extras": "Extras",
+      "map": "Map of the river town",
+      "afterword": "Afterword"
+    },
+    "NVirtualList": {
+      "reader": "Subscriber {number}",
+      "cities": {
+        "dali": "Dali",
+        "hangzhou": "Hangzhou",
+        "chengdu": "Chengdu",
+        "xiamen": "Xiamen",
+        "harbin": "Harbin"
+      }
+    },
+    "NWatermark": {
+      "mark": "Proof · Not for sale",
+      "title": "Chapter 12: The fog rolls in",
+      "body": "The fog came in before dawn and did not lift. On the far bank someone was ringing the ferry bell, slowly, as if counting."
+    }
+  },
+  "zh-CN": {
+    "NAvatar": {
+      "portrait": "林青的肖像",
+      "initial": "青",
+      "studio": "北岸",
+      "reviewers": "{count} 位试读读者正在读第 12 章"
+    },
+    "NBadge": {
+      "letters": "读者来信",
+      "comments": "评论",
+      "proofs": "校样",
+      "chapter": "第 12 章",
+      "new": "新"
+    },
+    "NCalendar": {
+      "events": {
+        "chapter12": "第 12 章发出",
+        "proofs": "印前校样截止",
+        "chapter13": "第 13 章发出",
+        "ships": "新书发货"
+      }
+    },
+    "NCarousel": {
+      "ferry": {
+        "kind": "连载小说 · 第 12 章 12 月 4 日上线",
+        "title": "雾中渡口",
+        "blurb": "一个摆渡人，一座江边小镇，和一场带走了什么的雾。"
+      },
+      "hills": {
+        "kind": "随笔集 · 限印 500 册",
+        "title": "山间来信",
+        "blurb": "在厨房餐桌上写下的十二封信，每月一封。"
+      },
+      "zine": {
+        "kind": "诗歌小刊 · 第 7 期",
+        "title": "夜航",
+        "blurb": "写给回家路上的短诗，每季一期。"
+      }
+    },
+    "NCountdown": {
+      "label": "第 8 期征稿截止还剩",
+      "pause": "暂停",
+      "resume": "继续"
+    },
+    "NDataTable": {
+      "title": "标题",
+      "author": "作者",
+      "status": "状态",
+      "words": "字数",
+      "updated": "更新时间",
+      "people": {
+        "linQing": "林青",
+        "suWan": "苏晚"
+      },
+      "statuses": {
+        "draft": "草稿",
+        "review": "审阅中",
+        "copyediting": "校对中",
+        "scheduled": "已排期",
+        "published": "已发布"
+      },
+      "rows": {
+        "ferry12": { "title": "第十二章 · 起雾", "updated": "2 小时前" },
+        "ferry13": { "title": "第十三章 · 枯水", "updated": "刚刚" },
+        "well": { "title": "老井", "updated": "昨天" },
+        "zine7": { "title": "《夜航》第 7 期", "updated": "11 月 28 日" },
+        "pines": { "title": "雨后松林", "updated": "11 月 20 日" },
+        "foreword": { "title": "《山间来信》序", "updated": "11 月 12 日" }
+      }
+    },
+    "NDescriptions": {
+      "title": "山间来信",
+      "author": { "label": "作者", "value": "林青" },
+      "editor": { "label": "责任编辑", "value": "苏晚" },
+      "format": { "label": "开本", "value": "平装，130 × 184 mm" },
+      "pages": { "label": "页数", "value": "248 页" },
+      "printRun": { "label": "印数", "value": "限量编号 500 册" },
+      "release": { "label": "发货日期", "value": "2026 年 12 月 23 日" }
+    },
+    "NEllipsis": {
+      "synopsis": "内容简介",
+      "synopsisText": "老周在同一个渡口摆了四十年船。城里来的女教师每天搭头班船过江，却从不搭末班船回来；镇上的人开始议论，江上的雾也一天比一天散得晚。",
+      "letters": "最新读者来信",
+      "subjects": {
+        "ferry": "回复：第 9 章。读到最后一页坐过了站，但一点也不后悔",
+        "ending": "请别让女教师坐末班船走，我已经替她担心了一整个星期",
+        "map": "渡口背后真有这么一个小镇吗？我好像在 2019 年旅行时见过那座钟楼"
+      }
+    },
+    "NEquation": {
+      "legend": "按每分钟 250 字计算，w 字的章节大约需要 t 分钟读完",
+      "example": "第 12 章："
+    },
+    "NGradientText": {
+      "masthead": "值得慢慢读的故事"
+    },
+    "NHeatmap": {
+      "label": "2026 年 9 月至 11 月的写作记录"
+    },
+    "NHighlight": {
+      "query": "雾",
+      "placeholder": "在本章中查找",
+      "passage": "天还没亮，雾就上来了。到了中午，雾把渡船整个吞了进去；老周说起雾，就像别人说起自家孩子。"
+    },
+    "NIcon": {
+      "title": "纸质版",
+      "detail": "《山间来信》12 月 23 日发货"
+    },
+    "NImage": {
+      "caption": "许然画的封面草图，点击可放大对比",
+      "alt": {
+        "river": "草图：正午江边的山",
+        "ferryman": "草图：老周",
+        "dusk": "草图：黄昏的渡口"
+      }
+    },
+    "NImagePreview": {
+      "alt": "《山间来信》封面校样",
+      "title": "封面校样第 3 版",
+      "detail": "许然今早发来",
+      "open": "查看大图"
+    },
+    "NInfiniteScroll": {
+      "letter": "第 {number} 封读者来信",
+      "end": "目前的来信都在这里了",
+      "cities": {
+        "dali": "大理",
+        "hangzhou": "杭州",
+        "chengdu": "成都",
+        "xiamen": "厦门",
+        "harbin": "哈尔滨"
+      }
+    },
+    "NLog": {
+      "prepare": "正在准备第 11 章通讯",
+      "render": "已生成网页版和邮件版",
+      "send": "已发送给 1,286 位订阅读者",
+      "bounce": "3 个地址退信，已暂停发送",
+      "opened": "目前已有 400 次打开",
+      "replies": "12 封回信已转给苏晚"
+    },
+    "NMarquee": {
+      "quotes": {
+        "daiLin": "「为了读第 9 章，我坐过了站。」—— 戴琳",
+        "hanBo": "「老周像我从前认识的一个人。」—— 韩博",
+        "shenHe": "「起雾那一章我读了两遍，第二遍读得很慢。」—— 沈禾"
+      }
+    },
+    "NQrCode": {
+      "title": "扫码订阅",
+      "detail": "新章节每隔一周的周五通过邮件送达，免费，随时可以退订。"
+    },
+    "NStatistic": {
+      "subscribers": "订阅读者",
+      "openRate": "打开率",
+      "words": "本月字数"
+    },
+    "NTable": {
+      "stage": "环节",
+      "owner": "负责人",
+      "due": "截止日期",
+      "stages": {
+        "copyedit": { "name": "校对", "owner": "陆川", "due": "12 月 2 日" },
+        "cover": { "name": "封面定稿", "owner": "许然", "due": "12 月 5 日" },
+        "proofs": { "name": "印前校样", "owner": "苏晚", "due": "12 月 11 日" },
+        "delivery": { "name": "寄送读者", "owner": "林青", "due": "12 月 23 日" }
+      }
+    },
+    "NTag": {
+      "draft": "草稿",
+      "review": "审阅中",
+      "copyediting": "校对中",
+      "published": "已发布",
+      "returned": "已退回",
+      "city": "杭州周边",
+      "topics": {
+        "fiction": "小说",
+        "essays": "随笔",
+        "poetry": "诗歌"
+      }
+    },
+    "NTime": {
+      "edited": "上次编辑",
+      "published": "第 11 章发布于",
+      "next": "下一期通讯"
+    },
+    "NTimeline": {
+      "draft": { "title": "初稿完成", "content": "林青交稿，共 4,820 字" },
+      "notes": { "title": "编辑意见", "content": "苏晚建议从江岸开篇" },
+      "copyedit": { "title": "校对中", "content": "陆川就日期提了 2 处疑问" },
+      "scheduled": { "title": "已排期", "content": "随下一期通讯发出" }
+    },
+    "NTree": {
+      "ferry": "《雾中渡口》",
+      "partOne": "第一部 · 江上",
+      "partTwo": "第二部 · 渡",
+      "chapter": "第 {chapter} 章",
+      "extras": "附录",
+      "map": "江边小镇地图",
+      "afterword": "后记"
+    },
+    "NVirtualList": {
+      "reader": "订阅读者 {number}",
+      "cities": {
+        "dali": "大理",
+        "hangzhou": "杭州",
+        "chengdu": "成都",
+        "xiamen": "厦门",
+        "harbin": "哈尔滨"
+      }
+    },
+    "NWatermark": {
+      "mark": "校样 · 非卖品",
+      "title": "第十二章 · 起雾",
+      "body": "天亮前雾就上来了，一直没散。对岸有人在敲渡口的钟，敲得很慢，像是在数数。"
+    }
+  }
+}

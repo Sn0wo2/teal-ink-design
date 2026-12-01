@@ -3,21 +3,19 @@ import { NFlex, TiLogo } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NFlex align="center" :size="24" :wrap="false">
-    <TiLogo :size="42" class="brand" />
-    <TiLogo :size="28" :label="$t('examples.TiLogo.brand')" class="primary" />
-    <TiLogo :size="20" class="secondary" />
+  <NFlex align="center" :size="32">
+    <TiLogo :size="56" :label="$t('examples.TiLogo.label')" class="accent" />
+    <TiLogo :size="40" />
+    <TiLogo :size="24" class="sage" />
   </NFlex>
 </template>
 
 <style scoped>
-.brand {
-  --ti-logo-accent: var(--ti-palette-primary);
+.accent {
+  --ti-logo-accent: var(--ti-palette-teal);
 }
-.primary {
-  color: var(--ti-palette-primary);
-}
-.secondary {
-  color: var(--ti-palette-secondary);
+
+.sage {
+  color: var(--ti-palette-sage);
 }
 </style>

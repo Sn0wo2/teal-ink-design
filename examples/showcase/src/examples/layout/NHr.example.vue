@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { NFlex, NHr, NText } from '@teal-ink/vue'
+import { NHr, NP } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NFlex vertical :size="16" style="max-width: 640px">
-    <NText>{{ $t('examples.NHr.above') }}</NText>
+  <div style="max-width: 560px">
+    <NP>{{ $t('examples.NHr.closing') }}</NP>
     <NHr />
-    <NText>{{ $t('examples.NHr.below') }}</NText>
-  </NFlex>
+    <NP depth="3">{{ $t('examples.NHr.footer') }}</NP>
+  </div>
 </template>

@@ -1,0 +1,114 @@
+{
+  "en": {
+    "TiButton": {
+      "publish": "Publish",
+      "saveDraft": "Save draft",
+      "published": "Chapter 12 is live for subscribers",
+      "preview": "Preview",
+      "discard": "Discard changes",
+      "follow": "Follow",
+      "archived": "Archived",
+      "exporting": "Exporting"
+    },
+    "TiCard": {
+      "title": "The Ferry in Fog",
+      "status": "Ongoing",
+      "summary": "Chapter 12 is with the copyeditor: 4,820 words and two open comments.",
+      "continue": "Keep writing",
+      "outline": "Outline",
+      "letter": "Reader letter",
+      "letterBody": "“I reread the ferry scene three times. Please don’t rush the ending.”"
+    },
+    "TiInput": {
+      "title": "Chapter title",
+      "titleValue": "Twelve: The fog rolls in",
+      "titleHint": "Up to 30 characters",
+      "penName": "Pen name",
+      "penNameValue": "Lin Qing",
+      "penNameTaken": "Another author already uses this name",
+      "note": "Note to your editor",
+      "notePlaceholder": "What should they read first?"
+    },
+    "TiLogo": {
+      "label": "Teal Ink"
+    },
+    "TiTag": {
+      "draft": "Draft",
+      "featured": "Editor’s pick",
+      "published": "Published",
+      "inReview": "In review",
+      "needsSources": "Needs sources",
+      "returned": "Returned",
+      "topic": "Travel writing"
+    },
+    "TiProvider": {
+      "title": "Night reading preview",
+      "body": "This card has its own TiProvider, so readers can try a dark page while the rest of the site stays as it is.",
+      "hint": "Only this card changes"
+    },
+    "TiThemeSwitch": {
+      "modes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "status": "Chosen: {mode} · Showing: {theme}"
+    }
+  },
+  "zh-CN": {
+    "TiButton": {
+      "publish": "发布",
+      "saveDraft": "保存草稿",
+      "published": "第 12 章已推送给订阅读者",
+      "preview": "预览",
+      "discard": "放弃修改",
+      "follow": "关注",
+      "archived": "已归档",
+      "exporting": "正在导出"
+    },
+    "TiCard": {
+      "title": "雾中渡口",
+      "status": "连载中",
+      "summary": "第 12 章已交给校对，共 4,820 字，还有 2 条批注待处理。",
+      "continue": "继续写作",
+      "outline": "大纲",
+      "letter": "读者来信",
+      "letterBody": "「渡口那段我读了三遍，结局请别写得太急。」"
+    },
+    "TiInput": {
+      "title": "章节标题",
+      "titleValue": "第十二章 · 起雾",
+      "titleHint": "不超过 30 个字",
+      "penName": "笔名",
+      "penNameValue": "林青",
+      "penNameTaken": "已有作者在用这个笔名",
+      "note": "给编辑的留言",
+      "notePlaceholder": "希望对方先看哪里？"
+    },
+    "TiLogo": {
+      "label": "青墨"
+    },
+    "TiTag": {
+      "draft": "草稿",
+      "featured": "编辑推荐",
+      "published": "已发布",
+      "inReview": "审阅中",
+      "needsSources": "待补出处",
+      "returned": "已退回",
+      "topic": "旅行写作"
+    },
+    "TiProvider": {
+      "title": "夜读预览",
+      "body": "这张卡片有自己的 TiProvider，读者可以单独试试深色页面，网站其余部分保持原样。",
+      "hint": "只影响这张卡片"
+    },
+    "TiThemeSwitch": {
+      "modes": {
+        "light": "浅色",
+        "dark": "深色",
+        "system": "跟随系统"
+      },
+      "status": "当前选择：{mode} · 实际显示：{theme}"
+    }
+  }
+}

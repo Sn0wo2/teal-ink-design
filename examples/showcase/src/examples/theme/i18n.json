@@ -1,0 +1,42 @@
+{
+  "en": {
+    "NConfigProvider": {
+      "publish": "Publish",
+      "description": "Ready to send “The Ferry in Fog” to subscribers? You can still edit it after it goes out.",
+      "later": "Later",
+      "saved": "Draft saved",
+      "savedDetail": "Saved on this device 2 minutes ago."
+    },
+    "NGlobalStyle": {
+      "publish": "Publish",
+      "title": "Chapter one: The ferry",
+      "description": "Fog sat on the river until noon. Old Zhou counted the passengers twice, as if the water might keep one."
+    },
+    "NThemeEditor": {
+      "publish": "Publish",
+      "saveDraft": "Save draft",
+      "title": "Try your own palette",
+      "description": "Open the theme editor in the corner and adjust the colors. Changes stay inside this preview."
+    }
+  },
+  "zh-CN": {
+    "NConfigProvider": {
+      "publish": "发布",
+      "description": "准备把《雾中渡口》推送给订阅读者了吗？发出后仍可修改。",
+      "later": "稍后",
+      "saved": "草稿已保存",
+      "savedDetail": "2 分钟前已保存在本机。"
+    },
+    "NGlobalStyle": {
+      "publish": "发布",
+      "title": "第一章 · 渡口",
+      "description": "雾一直压在江面上，到正午才散。老周把乘客数了两遍，好像江水会偷偷留下一个。"
+    },
+    "NThemeEditor": {
+      "publish": "发布",
+      "saveDraft": "保存草稿",
+      "title": "试试你的配色",
+      "description": "打开角落里的主题编辑器调整颜色，改动只作用于这块预览。"
+    }
+  }
+}

@@ -1,20 +1,11 @@
 <script setup lang="ts">
-import { NEmpty, NFlex, NP, TiButton, TiCard } from '@teal-ink/vue'
-import { ref } from 'vue'
-
-const hasItems = ref(false)
+import { NButton, NEmpty } from '@teal-ink/vue'
 </script>
 
 <template>
-  <NFlex v-if="hasItems" vertical :size="16" style="max-width: 640px">
-    <TiCard :title="$t('examples.NEmpty.favorites')">
-      <NP>{{ $t('examples.NEmpty.book') }}</NP>
-    </TiCard>
-    <TiButton variant="secondary" @click="hasItems = false">{{ $t('examples.NEmpty.clear') }}</TiButton>
-  </NFlex>
-  <NEmpty v-else :description="$t('examples.NEmpty.empty')">
+  <NEmpty :description="$t('examples.NEmpty.description')" style="max-width: 420px">
     <template #extra>
-      <TiButton variant="primary" @click="hasItems = true">{{ $t('examples.NEmpty.browse') }}</TiButton>
+      <NButton size="small">{{ $t('examples.NEmpty.invite') }}</NButton>
     </template>
   </NEmpty>
 </template>

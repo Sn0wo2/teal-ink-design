@@ -1,0 +1,360 @@
+{
+  "en": {
+    "NAlert": {
+      "review": {
+        "title": "Su Wan is reviewing this chapter",
+        "content": "You can keep writing. Her notes will appear in the margin."
+      },
+      "scheduled": {
+        "title": "Chapter 12 is scheduled",
+        "content": "It goes out on Friday, December 4 at 8:30."
+      },
+      "queries": {
+        "title": "2 open queries",
+        "content": "Lu Chuan flagged two dates that don’t match chapter 3."
+      },
+      "bounced": {
+        "title": "3 emails bounced",
+        "content": "Those subscribers are paused. Check their addresses before the next send."
+      }
+    },
+    "NDialog": {
+      "live": "Chapter 11 is live for subscribers",
+      "hidden": "Chapter 11 is hidden from readers",
+      "open": "Unpublish",
+      "republish": "Publish again",
+      "title": "Unpublish chapter 11?",
+      "content": "Readers who open the link will see a short notice instead. Comments are kept, and you can publish it again at any time.",
+      "confirm": "Unpublish",
+      "cancel": "Keep it live"
+    },
+    "NDialogProvider": {
+      "archiveButton": "Archive draft",
+      "archiveTitle": "Archive “Tea at four”?",
+      "archiveContent": "It moves out of your drafts. You can restore it from the archive at any time.",
+      "archive": "Archive",
+      "cancel": "Cancel",
+      "archived": "Draft archived",
+      "aboutButton": "What does archiving do?",
+      "aboutTitle": "About the archive",
+      "aboutContent": "Archived drafts stay searchable but leave your writing list, so the work in progress stays short.",
+      "gotIt": "Got it"
+    },
+    "NDrawer": {
+      "open": "Show notes ({count})",
+      "title": "Notes on chapter 12",
+      "later": "Later",
+      "resolve": "Resolve all",
+      "notes": {
+        "opening": {
+          "author": "Su Wan · Editor",
+          "text": "Try opening on the riverbank. The first page should smell of water."
+        },
+        "dates": {
+          "author": "Lu Chuan · Copyeditor",
+          "text": "The ferry timetable says 1987, but chapter 3 says 1986."
+        },
+        "bell": {
+          "author": "Xu Ran · Designer",
+          "text": "Could the ferry bell go on the chapter opener? I’d love to draw it."
+        }
+      }
+    },
+    "NEmpty": {
+      "description": "No comments on chapter 13 yet",
+      "invite": "Invite early readers"
+    },
+    "NLoadingBarProvider": {
+      "open": "Open chapter 12",
+      "missing": "Open a deleted draft"
+    },
+    "NMessageProvider": {
+      "save": "Save",
+      "saved": "Draft saved",
+      "who": "Who’s editing?",
+      "editing": "Su Wan is also editing this chapter",
+      "spellcheck": "Check spelling",
+      "typos": "Found 3 possible typos",
+      "export": "Export EPUB",
+      "exporting": "Exporting EPUB",
+      "exported": "EPUB ready to download"
+    },
+    "NModal": {
+      "open": "Preview email",
+      "title": "Chapter 12: The fog rolls in",
+      "excerpt": "By six the far bank was gone. Old Zhou untied the boat anyway, because the schoolteacher was already waiting on the steps.",
+      "close": "Close",
+      "sendTest": "Send me a test",
+      "sent": "Test email sent"
+    },
+    "NModalProvider": {
+      "guidelines": "Submission guidelines",
+      "guidelinesTitle": "Submitting to Night Crossing",
+      "guidelinesContent": "Send up to three unpublished poems in a single document. Su Wan reads every submission and replies within four weeks.",
+      "discardButton": "Discard changes",
+      "discardTitle": "Discard your changes?",
+      "discardContent": "Edits made since 10:42 will be lost. The last saved version stays as it is.",
+      "discard": "Discard",
+      "keep": "Keep editing"
+    },
+    "NNotificationProvider": {
+      "reply": "Check for replies",
+      "replyTitle": "Dai Lin replied to chapter 11",
+      "replyContent": "“I read the last page twice. Is Old Zhou going to be all right?”",
+      "replyMeta": "Just now",
+      "markRead": "Mark as read",
+      "backup": "Back up now",
+      "backupTitle": "Backup complete",
+      "backupContent": "All 3 manuscripts were saved to the studio drive."
+    },
+    "NPopconfirm": {
+      "reader": "Han Bo on chapter 11",
+      "comment": "Anyone else think the schoolteacher is Old Zhou’s daughter? Calling it now.",
+      "hide": "Hide comment",
+      "question": "Hide this comment? It may spoil chapter 12 for other readers.",
+      "confirm": "Hide",
+      "cancel": "Keep",
+      "hidden": "Comment hidden. Only you and Han Bo can see it.",
+      "undo": "Show it again"
+    },
+    "NPopover": {
+      "passage": "{name} knows every rock along this stretch of the river, and he still counts his strokes under his breath.",
+      "name": "Old Zhou",
+      "role": "Ferryman · first appears in chapter 1",
+      "note": "Based on the boatmen Lin Qing watched as a child."
+    },
+    "NPopselect": {
+      "label": "Visible to",
+      "audiences": {
+        "everyone": "Everyone",
+        "subscribers": "Subscribers",
+        "earlyReaders": "Early readers"
+      }
+    },
+    "NProgress": {
+      "draft": "Chapter 13 draft",
+      "presale": "Pre-orders for Letters from the Hills: {sold} of {total}",
+      "mailing": "Subscribers on your plan: {used} of {limit}"
+    },
+    "NResult": {
+      "label": "Payment outcome",
+      "success": {
+        "tab": "Paid",
+        "title": "Your copy is reserved",
+        "description": "Letters from the Hills, copy 321 of 500, ships on December 23.",
+        "action": "View order"
+      },
+      "warning": {
+        "tab": "Pending",
+        "title": "Waiting for your bank",
+        "description": "We’re holding copy 321 for 30 minutes while the payment is confirmed.",
+        "action": "Check again"
+      },
+      "error": {
+        "tab": "Failed",
+        "title": "Payment didn’t go through",
+        "description": "Nothing was charged. Try another card or pay by bank transfer.",
+        "action": "Try again"
+      }
+    },
+    "NSkeleton": {
+      "initial": "DL",
+      "name": "Dai Lin",
+      "letter": "Chapter 11 made me call my grandfather. He took a ferry to school every day until 1979.",
+      "show": "Show letter",
+      "reload": "Load again"
+    },
+    "NSpin": {
+      "title": "Print-ready PDF",
+      "details": "Letters from the Hills · 248 pages · 130 × 184 mm",
+      "rendering": "Laying out pages",
+      "show": "Show result",
+      "render": "Render again"
+    },
+    "NTooltip": {
+      "readingTime": "20 min read",
+      "readingTimeTip": "4,820 words at about 250 words a minute",
+      "publish": "Publish",
+      "publishTip": "Available once Lu Chuan finishes copyediting"
+    }
+  },
+  "zh-CN": {
+    "NAlert": {
+      "review": {
+        "title": "苏晚正在审阅本章",
+        "content": "你可以继续写作，她的批注会出现在页边。"
+      },
+      "scheduled": {
+        "title": "第 12 章已排期",
+        "content": "将于 12 月 4 日（周五）8:30 发出。"
+      },
+      "queries": {
+        "title": "还有 2 处疑问",
+        "content": "陆川标出了两处与第 3 章对不上的日期。"
+      },
+      "bounced": {
+        "title": "3 封邮件被退回",
+        "content": "已暂停向这些读者发送。下次发送前，请核对他们的邮箱地址。"
+      }
+    },
+    "NDialog": {
+      "live": "第 11 章已对订阅读者公开",
+      "hidden": "第 11 章已对读者隐藏",
+      "open": "取消发布",
+      "republish": "重新发布",
+      "title": "取消发布第 11 章？",
+      "content": "读者打开链接时会看到一条简短的提示。评论都会保留，你可以随时重新发布。",
+      "confirm": "取消发布",
+      "cancel": "保持公开"
+    },
+    "NDialogProvider": {
+      "archiveButton": "归档草稿",
+      "archiveTitle": "归档《四点钟的茶》？",
+      "archiveContent": "它会从草稿中移出，之后可以随时从归档中恢复。",
+      "archive": "归档",
+      "cancel": "取消",
+      "archived": "草稿已归档",
+      "aboutButton": "归档有什么用？",
+      "aboutTitle": "关于归档",
+      "aboutContent": "归档的草稿仍然可以搜索，但不再出现在写作列表里，手头的稿子一目了然。",
+      "gotIt": "知道了"
+    },
+    "NDrawer": {
+      "open": "查看批注（{count}）",
+      "title": "第 12 章批注",
+      "later": "稍后再看",
+      "resolve": "全部解决",
+      "notes": {
+        "opening": {
+          "author": "苏晚 · 编辑",
+          "text": "试试从江岸开篇，第一页就该让人闻到水汽。"
+        },
+        "dates": {
+          "author": "陆川 · 校对",
+          "text": "渡船时刻表写的是 1987 年，第 3 章写的却是 1986 年。"
+        },
+        "bell": {
+          "author": "许然 · 设计",
+          "text": "渡口的钟能放在章首页吗？我很想画它。"
+        }
+      }
+    },
+    "NEmpty": {
+      "description": "第 13 章还没有评论",
+      "invite": "邀请试读读者"
+    },
+    "NLoadingBarProvider": {
+      "open": "打开第 12 章",
+      "missing": "打开已删除的草稿"
+    },
+    "NMessageProvider": {
+      "save": "保存",
+      "saved": "草稿已保存",
+      "who": "谁在编辑？",
+      "editing": "苏晚也在编辑这一章",
+      "spellcheck": "检查错别字",
+      "typos": "发现 3 处可能的错别字",
+      "export": "导出 EPUB",
+      "exporting": "正在导出 EPUB",
+      "exported": "EPUB 已可下载"
+    },
+    "NModal": {
+      "open": "预览邮件",
+      "title": "第十二章 · 起雾",
+      "excerpt": "六点钟，对岸已经看不见了。老周还是解开了缆绳，因为女教师已经站在石阶上等着。",
+      "close": "关闭",
+      "sendTest": "给我发一封测试邮件",
+      "sent": "测试邮件已发送"
+    },
+    "NModalProvider": {
+      "guidelines": "投稿须知",
+      "guidelinesTitle": "向《夜航》投稿",
+      "guidelinesContent": "每次最多投三首未发表的诗，请放在同一个文档里。苏晚会读每一份来稿，并在四周内回复。",
+      "discardButton": "放弃修改",
+      "discardTitle": "放弃这些修改？",
+      "discardContent": "10:42 之后的修改将会丢失，上次保存的版本不受影响。",
+      "discard": "放弃",
+      "keep": "继续编辑"
+    },
+    "NNotificationProvider": {
+      "reply": "检查回信",
+      "replyTitle": "戴琳回复了第 11 章",
+      "replyContent": "「最后一页我读了两遍。老周会没事吧？」",
+      "replyMeta": "刚刚",
+      "markRead": "标为已读",
+      "backup": "立即备份",
+      "backupTitle": "备份完成",
+      "backupContent": "3 份书稿已全部备份到工作室硬盘。"
+    },
+    "NPopconfirm": {
+      "reader": "韩博评论了第 11 章",
+      "comment": "有没有人觉得女教师就是老周的女儿？我先把话放这儿。",
+      "hide": "隐藏评论",
+      "question": "隐藏这条评论？它可能会给其他读者剧透第 12 章。",
+      "confirm": "隐藏",
+      "cancel": "保留",
+      "hidden": "评论已隐藏，只有你和韩博能看到。",
+      "undo": "重新显示"
+    },
+    "NPopover": {
+      "passage": "{name}熟悉这段江底的每一块石头，可划桨时还是会小声数着数。",
+      "name": "老周",
+      "role": "摆渡人 · 第 1 章登场",
+      "note": "原型是林青小时候在江边见过的船工。"
+    },
+    "NPopselect": {
+      "label": "可见范围",
+      "audiences": {
+        "everyone": "所有人",
+        "subscribers": "订阅读者",
+        "earlyReaders": "试读读者"
+      }
+    },
+    "NProgress": {
+      "draft": "第 13 章草稿",
+      "presale": "《山间来信》预售：{sold} / {total} 册",
+      "mailing": "当前套餐的订阅人数：{used} / {limit}"
+    },
+    "NResult": {
+      "label": "付款结果",
+      "success": {
+        "tab": "已付款",
+        "title": "已为你预留一册",
+        "description": "《山间来信》第 321 / 500 册，12 月 23 日发货。",
+        "action": "查看订单"
+      },
+      "warning": {
+        "tab": "待确认",
+        "title": "正在等待银行确认",
+        "description": "确认付款期间，我们会为你保留第 321 册 30 分钟。",
+        "action": "重新查询"
+      },
+      "error": {
+        "tab": "失败",
+        "title": "付款没有成功",
+        "description": "这笔订单没有扣款。可以换一张卡，或改用银行转账。",
+        "action": "重试"
+      }
+    },
+    "NSkeleton": {
+      "initial": "琳",
+      "name": "戴琳",
+      "letter": "读完第 11 章，我给外公打了个电话。直到 1979 年，他每天都坐渡船去上学。",
+      "show": "显示来信",
+      "reload": "重新加载"
+    },
+    "NSpin": {
+      "title": "印刷版 PDF",
+      "details": "《山间来信》· 248 页 · 130 × 184 mm",
+      "rendering": "正在排版",
+      "show": "显示结果",
+      "render": "重新生成"
+    },
+    "NTooltip": {
+      "readingTime": "约 20 分钟读完",
+      "readingTimeTip": "共 4,820 字，按每分钟约 250 字估算",
+      "publish": "发布",
+      "publishTip": "陆川完成校对后才能发布"
+    }
+  }
+}

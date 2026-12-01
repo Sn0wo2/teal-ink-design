@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { NResult, TiButton } from '@teal-ink/vue'
+import { NButton, NFlex, NRadioButton, NRadioGroup, NResult } from '@teal-ink/vue'
 import { ref } from 'vue'
 
-const complete = ref(false)
+const outcomes = ['success', 'warning', 'error'] as const
+const outcome = ref<(typeof outcomes)[number]>('success')
 </script>
 
 <template>
-  <NResult
-    :status="complete ? 'success' : '404'"
-    :title="complete ? $t('examples.NResult.connected') : $t('examples.NResult.unavailable')"
-    :description="complete ? $t('examples.NResult.restored') : $t('examples.NResult.expired')"
-  >
-    <template #footer>
-      <TiButton variant="primary" @click="complete = !complete">
-        {{ complete ? $t('examples.NResult.empty') : $t('examples.NResult.reload') }}
-      </TiButton>
-    </template>
-  </NResult>
+  <NFlex vertical align="center" :size="8">
+    <NRadioGroup v-model:value="outcome" size="small" :aria-label="$t('examples.NResult.label')">
+      <NRadioButton v-for="item in outcomes" :key="item" :value="item">
+        {{ $t(`examples.NResult.${item}.tab`) }}
+      </NRadioButton>
+    </NRadioGroup>
+    <NResult
+      :status="outcome"
+      :title="$t(`examples.NResult.${outcome}.title`)"
+      :description="$t(`examples.NResult.${outcome}.description`)"
+      style="max-width: 420px"
+    >
+      <template #footer>
+        <NButton>{{ $t(`examples.NResult.${outcome}.action`) }}</NButton>
+      </template>
+    </NResult>
+  </NFlex>
 </template>

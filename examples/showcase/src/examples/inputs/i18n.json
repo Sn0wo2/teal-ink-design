@@ -1,0 +1,452 @@
+{
+  "en": {
+    "NAutoComplete": {
+      "label": "Reviewer email",
+      "placeholder": "Type a name to complete the address"
+    },
+    "NButton": {
+      "publish": "Publish",
+      "saveDraft": "Save draft",
+      "preview": "Preview",
+      "addChapter": "Add chapter",
+      "history": "View history",
+      "previous": "Previous chapter",
+      "next": "Next chapter",
+      "delete": "Delete draft",
+      "syncing": "Syncing",
+      "locked": "Locked for review"
+    },
+    "NCascader": {
+      "placeholder": "Choose where it appears",
+      "ferry": "The Ferry in Fog",
+      "partOne": "Part one: The river",
+      "partTwo": "Part two: The crossing",
+      "hills": "Letters from the Hills",
+      "spring": "Spring letters",
+      "autumn": "Autumn letters",
+      "zine": "Night Crossing",
+      "issue": "Issue {issue}"
+    },
+    "NCheckbox": {
+      "all": "All checks done",
+      "steps": {
+        "proofread": "Proofread by Lu Chuan",
+        "cover": "Cover approved",
+        "links": "Links checked",
+        "schedule": "Send time set"
+      }
+    },
+    "NColorPicker": {
+      "label": "Cover accent"
+    },
+    "NDatePicker": {
+      "publishOn": "Publish on",
+      "preorder": "Pre-order window"
+    },
+    "NDynamicInput": {
+      "label": "Sources",
+      "placeholder": "Add a source",
+      "timetable": "County ferry timetable, 1987",
+      "interview": "Interview with a retired boatman"
+    },
+    "NDynamicTags": {
+      "label": "Keywords",
+      "river": "River",
+      "fog": "Fog",
+      "smallTowns": "Small towns"
+    },
+    "NFloatButton": {
+      "excerpt": "By the time the ferry reached the middle of the river, the far bank had disappeared. Old Zhou kept rowing as if he could still see it, and nobody asked him how.",
+      "note": "Note",
+      "bookmark": "Bookmark"
+    },
+    "NForm": {
+      "title": "Working title",
+      "titlePlaceholder": "Something we can call it for now",
+      "titleRequired": "Give your piece a working title",
+      "email": "Email",
+      "emailInvalid": "Enter an email we can reply to",
+      "summary": "Your pitch in a few sentences",
+      "submit": "Send pitch",
+      "sent": "Pitch sent. Su Wan usually replies within a week.",
+      "checkFields": "A couple of fields need another look"
+    },
+    "NFormItemCol": {
+      "recipient": "Recipient",
+      "recipientValue": "Hillside Bookshop",
+      "copies": "Copies",
+      "address": "Delivery address",
+      "addressPlaceholder": "Street, city and postcode"
+    },
+    "NFormItemGi": {
+      "penName": "Pen name",
+      "penNameValue": "Lin Qing",
+      "city": "Based in",
+      "cityValue": "Hangzhou",
+      "bio": "Short bio",
+      "bioValue": "Writes about rivers, small towns and the people who never leave them."
+    },
+    "NInput": {
+      "subject": "Newsletter subject",
+      "subjectValue": "Chapter 12 is here: the fog rolls in",
+      "excerpt": "Preview text shown under the subject",
+      "search": "Search manuscripts"
+    },
+    "NInputGroup": {
+      "address": "Link address",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "Couldn’t copy the link. Select it and copy it by hand.",
+      "printRun": "Print run",
+      "copies": "copies"
+    },
+    "NInputNumber": {
+      "printRun": "Print run",
+      "copies": "copies",
+      "lineHeight": "Line height"
+    },
+    "NInputOtp": {
+      "hint": "Enter the 6-digit code from your email",
+      "verified": "Verified. Welcome back."
+    },
+    "NLegacyTransfer": {
+      "drafts": "Essay drafts",
+      "book": "In the collection",
+      "essays": {
+        "well": "The old well",
+        "tea": "Tea at four",
+        "letters": "Letters never sent",
+        "bus": "The last bus up the hill",
+        "pines": "Pines after rain",
+        "snow": "First snow, late"
+      }
+    },
+    "NMention": {
+      "comment": "{name} could you check the dates in the ferry chapter before Friday?",
+      "placeholder": "Leave a comment. Type {'@'} to mention someone",
+      "team": {
+        "linQing": "Lin Qing",
+        "suWan": "Su Wan",
+        "xuRan": "Xu Ran",
+        "luChuan": "Lu Chuan"
+      },
+      "roles": {
+        "linQing": "Author",
+        "suWan": "Editor",
+        "xuRan": "Designer",
+        "luChuan": "Copyeditor"
+      }
+    },
+    "NRadio": {
+      "cadence": "Newsletter frequency",
+      "cadences": {
+        "weekly": "Weekly",
+        "biweekly": "Every two weeks",
+        "monthly": "Monthly"
+      },
+      "format": "Edition",
+      "formats": {
+        "web": "Web",
+        "epub": "EPUB",
+        "print": "Print"
+      }
+    },
+    "NRate": {
+      "yourRating": "How was chapter 12?",
+      "average": "{score} from {count} readers"
+    },
+    "NSelect": {
+      "status": "Status",
+      "statuses": {
+        "draft": "Draft",
+        "review": "In review",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "reviewers": "Reviewers",
+      "reviewersPlaceholder": "Add reviewers",
+      "team": {
+        "linQing": "Lin Qing",
+        "suWan": "Su Wan",
+        "xuRan": "Xu Ran",
+        "luChuan": "Lu Chuan"
+      }
+    },
+    "NSlider": {
+      "lineHeight": "Line height",
+      "samplePages": "Free sample pages",
+      "page": "Page {page}"
+    },
+    "NSwitch": {
+      "emailSubscribers": {
+        "label": "Email new chapters",
+        "detail": "Send each chapter to 1,286 subscribers"
+      },
+      "comments": {
+        "label": "Reader comments",
+        "detail": "Let readers reply under each chapter"
+      },
+      "autosave": {
+        "label": "Autosave drafts",
+        "detail": "Keep a version every 5 minutes"
+      }
+    },
+    "NTimePicker": {
+      "sendAt": "Send newsletter at",
+      "reminderAt": "Writing reminder"
+    },
+    "NTransfer": {
+      "source": "Subscribers",
+      "target": "Early readers",
+      "readers": {
+        "chenYu": "Chen Yu",
+        "hanBo": "Han Bo",
+        "daiLin": "Dai Lin",
+        "fangQiao": "Fang Qiao",
+        "guYan": "Gu Yan",
+        "shenHe": "Shen He",
+        "yeZhou": "Ye Zhou"
+      }
+    },
+    "NTreeSelect": {
+      "placeholder": "Choose a folder",
+      "ferry": "The Ferry in Fog",
+      "chapter": "Chapter {chapter}",
+      "hills": "Letters from the Hills",
+      "well": "The old well",
+      "pines": "Pines after rain",
+      "inbox": "Unsorted"
+    },
+    "NUpload": {
+      "chapterFile": "chapter-12-the-fog-rolls-in.docx",
+      "coverFile": "cover-sketch-v3.png",
+      "drop": "Drop manuscripts or cover art here, or click to browse",
+      "formats": "Word, Markdown, plain text, PNG or JPG, up to 20 MB each"
+    }
+  },
+  "zh-CN": {
+    "NAutoComplete": {
+      "label": "审稿人邮箱",
+      "placeholder": "输入名字，自动补全邮箱"
+    },
+    "NButton": {
+      "publish": "发布",
+      "saveDraft": "保存草稿",
+      "preview": "预览",
+      "addChapter": "新增章节",
+      "history": "查看历史",
+      "previous": "上一章",
+      "next": "下一章",
+      "delete": "删除草稿",
+      "syncing": "正在同步",
+      "locked": "审阅中，已锁定"
+    },
+    "NCascader": {
+      "placeholder": "选择发表位置",
+      "ferry": "《雾中渡口》",
+      "partOne": "第一部 · 江上",
+      "partTwo": "第二部 · 渡",
+      "hills": "《山间来信》",
+      "spring": "春天的信",
+      "autumn": "秋天的信",
+      "zine": "《夜航》",
+      "issue": "第 {issue} 期"
+    },
+    "NCheckbox": {
+      "all": "全部检查完成",
+      "steps": {
+        "proofread": "陆川已校对",
+        "cover": "封面已确认",
+        "links": "链接已检查",
+        "schedule": "已设定发送时间"
+      }
+    },
+    "NColorPicker": {
+      "label": "封面点缀色"
+    },
+    "NDatePicker": {
+      "publishOn": "发布日期",
+      "preorder": "预售期"
+    },
+    "NDynamicInput": {
+      "label": "参考出处",
+      "placeholder": "添加一条出处",
+      "timetable": "县渡口船期表，1987 年",
+      "interview": "退休船工访谈录"
+    },
+    "NDynamicTags": {
+      "label": "关键词",
+      "river": "江河",
+      "fog": "雾",
+      "smallTowns": "小镇"
+    },
+    "NFloatButton": {
+      "excerpt": "渡船行到江心时，对岸已经看不见了。老周照旧划着，好像仍看得见岸，也没有人问他是怎么看见的。",
+      "note": "批注",
+      "bookmark": "书签"
+    },
+    "NForm": {
+      "title": "暂定标题",
+      "titlePlaceholder": "先起个名字，之后还能改",
+      "titleRequired": "请填写暂定标题",
+      "email": "邮箱",
+      "emailInvalid": "请输入能联系到你的邮箱",
+      "summary": "用几句话介绍你的作品",
+      "submit": "投稿",
+      "sent": "投稿已发送，苏晚通常会在一周内回复。",
+      "checkFields": "还有几项需要再看看"
+    },
+    "NFormItemCol": {
+      "recipient": "收件方",
+      "recipientValue": "山脚书店",
+      "copies": "册数",
+      "address": "收货地址",
+      "addressPlaceholder": "街道、城市和邮编"
+    },
+    "NFormItemGi": {
+      "penName": "笔名",
+      "penNameValue": "林青",
+      "city": "常住城市",
+      "cityValue": "杭州",
+      "bio": "简介",
+      "bioValue": "写江河、小镇，和那些一直没有离开的人。"
+    },
+    "NInput": {
+      "subject": "邮件标题",
+      "subjectValue": "第 12 章来了：起雾",
+      "excerpt": "显示在标题下方的摘要",
+      "search": "搜索书稿"
+    },
+    "NInputGroup": {
+      "address": "链接地址",
+      "copy": "复制链接",
+      "copied": "链接已复制",
+      "copyFailed": "复制失败，请手动选中链接复制。",
+      "printRun": "印量",
+      "copies": "册"
+    },
+    "NInputNumber": {
+      "printRun": "印量",
+      "copies": "册",
+      "lineHeight": "行高"
+    },
+    "NInputOtp": {
+      "hint": "请输入邮件里的 6 位验证码",
+      "verified": "验证成功，欢迎回来。"
+    },
+    "NLegacyTransfer": {
+      "drafts": "随笔草稿",
+      "book": "收入文集",
+      "essays": {
+        "well": "老井",
+        "tea": "四点钟的茶",
+        "letters": "没寄出的信",
+        "bus": "上山的末班车",
+        "pines": "雨后松林",
+        "snow": "迟来的初雪"
+      }
+    },
+    "NMention": {
+      "comment": "{name} 周五前能帮忙核对一下渡口那章的日期吗？",
+      "placeholder": "写下批注，输入 {'@'} 提及同事",
+      "team": {
+        "linQing": "林青",
+        "suWan": "苏晚",
+        "xuRan": "许然",
+        "luChuan": "陆川"
+      },
+      "roles": {
+        "linQing": "作者",
+        "suWan": "编辑",
+        "xuRan": "设计",
+        "luChuan": "校对"
+      }
+    },
+    "NRadio": {
+      "cadence": "通讯频率",
+      "cadences": {
+        "weekly": "每周",
+        "biweekly": "每两周",
+        "monthly": "每月"
+      },
+      "format": "版本",
+      "formats": {
+        "web": "网页版",
+        "epub": "电子书",
+        "print": "纸质书"
+      }
+    },
+    "NRate": {
+      "yourRating": "第 12 章读起来怎么样？",
+      "average": "{count} 位读者，平均 {score} 分"
+    },
+    "NSelect": {
+      "status": "状态",
+      "statuses": {
+        "draft": "草稿",
+        "review": "审阅中",
+        "scheduled": "已排期",
+        "published": "已发布"
+      },
+      "reviewers": "审阅人",
+      "reviewersPlaceholder": "添加审阅人",
+      "team": {
+        "linQing": "林青",
+        "suWan": "苏晚",
+        "xuRan": "许然",
+        "luChuan": "陆川"
+      }
+    },
+    "NSlider": {
+      "lineHeight": "行高",
+      "samplePages": "免费试读页",
+      "page": "第 {page} 页"
+    },
+    "NSwitch": {
+      "emailSubscribers": {
+        "label": "新章节邮件推送",
+        "detail": "每章发布后发给 1,286 位订阅读者"
+      },
+      "comments": {
+        "label": "读者评论",
+        "detail": "允许读者在每章下方留言"
+      },
+      "autosave": {
+        "label": "自动保存草稿",
+        "detail": "每 5 分钟保存一个版本"
+      }
+    },
+    "NTimePicker": {
+      "sendAt": "通讯发送时间",
+      "reminderAt": "写作提醒"
+    },
+    "NTransfer": {
+      "source": "订阅读者",
+      "target": "试读名单",
+      "readers": {
+        "chenYu": "陈雨",
+        "hanBo": "韩博",
+        "daiLin": "戴琳",
+        "fangQiao": "方乔",
+        "guYan": "顾言",
+        "shenHe": "沈禾",
+        "yeZhou": "叶舟"
+      }
+    },
+    "NTreeSelect": {
+      "placeholder": "选择文件夹",
+      "ferry": "《雾中渡口》",
+      "chapter": "第 {chapter} 章",
+      "hills": "《山间来信》",
+      "well": "老井",
+      "pines": "雨后松林",
+      "inbox": "未归类"
+    },
+    "NUpload": {
+      "chapterFile": "第十二章-起雾.docx",
+      "coverFile": "封面草图-v3.png",
+      "drop": "把书稿或封面图拖到这里，或点击选择文件",
+      "formats": "支持 Word、Markdown、纯文本、PNG 和 JPG，单个文件不超过 20 MB"
+    }
+  }
+}

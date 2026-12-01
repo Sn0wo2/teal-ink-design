@@ -1,399 +1,696 @@
 <script setup lang="ts">
-import {
-  NCode,
-  NDropdown,
-  palette,
-  TiButton,
-  TiLogo,
-  TiThemeSwitch,
-  themes,
-  useTiMessage,
-  useTiTheme,
-} from '@teal-ink/vue'
-import { computed, defineAsyncComponent, ref, watchEffect } from 'vue'
+import { createCssVariables, NCode, palette, TiButton, TiLogo, TiThemeSwitch, themes, useTiTheme } from '@teal-ink/vue'
+import { computed, defineAsyncComponent, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { themeIcons } from './assets/icons'
-import { copyToClipboard } from './utils/clipboard'
+import { useCopy } from './utils/clipboard'
+
+const ComponentWorkshop = defineAsyncComponent(() => import('./components/ComponentWorkshop.vue'))
+const swatches = {
+  lights: ['paper', 'ivory', 'sand'],
+  blacks: ['ink', 'charcoal'],
+  theme: ['teal', 'sage'],
+} as const
+const roles = {
+  surfaces: ['canvas', 'surface', 'raised', 'text', 'textSecondary'],
+  accent: ['accent', 'accentHover', 'accentPressed', 'accentText', 'onAccent', 'support'],
+  lines: ['border', 'borderStrong', 'borderSubtle', 'selection', 'onSelection', 'focus'],
+  states: ['success', 'info', 'warning', 'error'],
+} as const
 
 const { t, locale } = useI18n({ useScope: 'global' })
-const ComponentWorkshop = defineAsyncComponent(() => import('./components/ComponentWorkshop.vue'))
-const message = useTiMessage()
+const copy = useCopy()
 const { theme } = useTiTheme()
-watchEffect(() => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themes[theme.value].canvas))
-const copied = ref(false)
-const buildCommand = 'bun run build:lib'
-const languageOptions = computed(() => [
-  { label: t('showcase.languages.chinese'), key: 'zh-CN' },
-  { label: t('showcase.languages.english'), key: 'en' },
-])
-
-const swatchCards = [
-  { key: 'paper', x: 3, y: 3, w: 28, tilt: -4, z: 2, tone: 'ink' },
-  { key: 'ivory', x: 53, y: 0, w: 28, tilt: 4, z: 3, tone: 'ink' },
-  { key: 'sand', x: 28, y: 26, w: 26, tilt: -3, z: 4, tone: 'ink' },
-  { key: 'charcoal', x: 3, y: 36, w: 28, tilt: 3, z: 2, tone: 'paper' },
-  { key: 'ink', x: 53, y: 33, w: 28, tilt: -2, z: 2, tone: 'paper' },
-  { key: 'primary', x: 16, y: 66, w: 28, tilt: 5, z: 3, tone: 'ink' },
-  { key: 'secondary', x: 62, y: 64, w: 28, tilt: -5, z: 2, tone: 'ink' },
-] as const
-const semanticGroups = [
-  {
-    key: 'surfaces',
-    roles: ['canvas', 'surface', 'raised'] as const,
-  },
-  {
-    key: 'text',
-    roles: ['text', 'textSecondary'] as const,
-  },
-  {
-    key: 'borders',
-    roles: ['border', 'borderSubtle', 'borderStrong'] as const,
-  },
-  {
-    key: 'accent',
-    roles: ['primary', 'primaryHover', 'primaryPressed', 'secondary', 'accent', 'accentHover', 'accentPressed', 'accentText', 'onAccent'] as const,
-  },
-  {
-    key: 'selection',
-    roles: ['selection', 'onSelection', 'focus'] as const,
-  },
-  {
-    key: 'status',
-    roles: ['success', 'info', 'warning', 'error'] as const,
-  },
-] as const
-const statusRoles = new Set(['success', 'info', 'warning', 'error'])
-function roleLabel(role: string) {
-  return statusRoles.has(role) ? t(`showcase.stateColors.${role}`) : t(`showcase.semanticColors.${role}`)
-}
-const usage = computed(() => `<script setup lang="ts">
-import { TiProvider, TiButton, ${locale.value === 'en' ? 'dateEnUS, enUS' : 'dateZhCN, zhCN'} } from '@teal-ink/vue'
+const copyLabel = (name: string, value: string) => t('common.copyValue', { value: `${name} ${value}` })
+const routes = computed(() => {
+  const [naive, date] = locale.value === 'en' ? ['enUS', 'dateEnUS'] : ['zhCN', 'dateZhCN']
+  const hello = t('showcase.start.hello')
+  return [
+    {
+      title: 'Vue 3',
+      text: t('showcase.start.vue'),
+      install: 'npm install @teal-ink/vue',
+      code: `<script setup lang="ts">
+import { ${[date, naive, 'TiButton', 'TiProvider'].sort((a, b) => a.localeCompare(b)).join(', ')} } from '@teal-ink/vue'
 import '@teal-ink/vue/style.css'
 \x3c/script>
 
 <template>
-  <TiProvider
-    mode="system"
-    :locale="${locale.value === 'en' ? 'enUS' : 'zhCN'}"
-    :date-locale="${locale.value === 'en' ? 'dateEnUS' : 'dateZhCN'}"
-  >
-    <TiButton variant="primary">${t('showcase.hello')}</TiButton>
+  <TiProvider mode="system" :locale="${naive}" :date-locale="${date}">
+    <TiButton variant="primary">${hello}</TiButton>
   </TiProvider>
-</template>`)
+</template>`,
+    },
+    {
+      title: 'Web Components',
+      text: t('showcase.start.elements'),
+      install: 'npm install @teal-ink/elements',
+      code: `<script type="module">
+  import '@teal-ink/elements/register'
+\x3c/script>
 
-function setLocale(key: string | number) {
-  locale.value = String(key)
-}
+<ti-provider mode="system" locale="${locale.value === 'en' ? 'en-US' : 'zh-CN'}">
+  <ti-button variant="primary">${hello}</ti-button>
+</ti-provider>`,
+    },
+  ]
+})
 
-async function copy(value: string) {
-  if (await copyToClipboard(value)) {
-    message.success(t('showcase.copied'))
-    if (value === buildCommand) copied.value = true
-  } else message.error(t('showcase.copyError'))
-}
+watchEffect(() => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themes[theme.value].canvas))
 </script>
 
 <template>
   <div id="top" class="showcase">
-    <a href="#components" class="skip-link">{{ t('showcase.skip') }}</a>
+    <a href="#main" class="skip-link">{{ t('showcase.skip') }}</a>
     <header class="site-header">
-      <a href="#top" class="brand" :aria-label="t('showcase.home')">
-        <TiLogo :size="32" />
-        <span class="brand-name">{{ t('showcase.brand') }}</span>
-      </a>
-      <nav class="main-nav" :aria-label="t('showcase.navigation')">
-        <a href="#language">{{ t('showcase.design') }}</a>
-        <a href="#components">{{ t('showcase.components') }}</a>
-        <a href="#start">{{ t('showcase.start') }}</a>
-      </nav>
-      <div class="header-tools">
-        <NDropdown trigger="click" :options="languageOptions" @select="setLocale">
-          <TiButton variant="text" size="small" :aria-label="t('showcase.language')" :title="t('showcase.language')">
-            {{ t('showcase.languageCode') }}
-          </TiButton>
-        </NDropdown>
-        <TiThemeSwitch
-          :label="t('showcase.appearance')"
-          :labels="{ light: t('showcase.light'), dark: t('showcase.dark'), system: t('showcase.system') }"
-          :icons="themeIcons"
-        />
+      <div class="wrap site-header__inner">
+        <a href="#top" class="brand" :aria-label="t('showcase.home')">
+          <TiLogo :size="28" />
+          <span class="brand__name">{{ t('showcase.brand') }}</span>
+        </a>
+        <nav class="site-nav" :aria-label="t('showcase.nav.label')">
+          <a href="#colors">{{ t('showcase.nav.colors') }}</a>
+          <a href="#type">{{ t('showcase.nav.type') }}</a>
+          <a href="#components">{{ t('showcase.nav.components') }}</a>
+          <a href="#start">{{ t('showcase.nav.start') }}</a>
+        </nav>
+        <div class="site-tools">
+          <button
+            type="button"
+            class="language"
+            :lang="locale === 'en' ? 'zh-CN' : 'en'"
+            @click="locale = locale === 'en' ? 'zh-CN' : 'en'"
+          >
+            {{ t('showcase.language') }}
+          </button>
+          <TiThemeSwitch />
+        </div>
       </div>
     </header>
 
-    <main class="main-content">
+    <main id="main" class="wrap" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">{{ t('showcase.heroTitle') }}<span>{{ t('showcase.heroAccent') }}</span></h1>
-          <p class="hero-description">{{ t('showcase.heroDescription') }}</p>
-          <div class="hero-actions">
-            <TiButton tag="a" href="#components" variant="primary" size="large">
-              {{ t('showcase.explore') }}<span class="button-arrow" aria-hidden="true">→</span>
-            </TiButton>
-            <a href="#language" class="text-link">{{ t('showcase.meet') }}<span aria-hidden="true">↗</span></a>
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Vue 3 · Naive UI · Web Components</p>
+          <h1 id="hero-title">
+            <span>{{ t('showcase.hero.title') }}</span>
+            <span>{{ t('showcase.hero.titleEnd') }}</span>
+          </h1>
+          <p class="hero__lede">{{ t('showcase.hero.lede') }}</p>
+          <div class="hero__actions">
+            <TiButton tag="a" href="#components" variant="primary" size="large">{{ t('showcase.hero.browse') }}</TiButton>
+            <TiButton tag="a" href="#start" size="large">{{ t('showcase.nav.start') }}</TiButton>
           </div>
         </div>
-
-        <div class="interface-specimen">
-          <div class="swatch-field">
-            <button
-              v-for="card in swatchCards"
-              :key="card.key"
-              type="button"
-              class="swatch-card"
-              :class="`swatch-card--on-${card.tone}`"
-              :style="{ left: `${card.x}%`, top: `${card.y}%`, width: `${card.w}%`, zIndex: card.z, '--tilt': `${card.tilt}deg`, backgroundColor: palette[card.key] }"
-              :aria-label="t('showcase.copyColor', { color: t(`showcase.colors.${card.key}`), hex: palette[card.key].toUpperCase() })"
-              @click="copy(palette[card.key].toUpperCase())"
-            >
-              <span class="swatch-card-name">{{ t(`showcase.colors.${card.key}`) }}</span>
-              <span class="swatch-card-hex">{{ palette[card.key].toUpperCase() }}</span>
-            </button>
+        <div class="palette">
+          <div v-for="(names, group) in swatches" :key="group" class="palette__group">
+            <p class="palette__label">{{ t(`showcase.palette.groups.${group}`) }}</p>
+            <div class="palette__row">
+              <button
+                v-for="name in names"
+                :key="name"
+                type="button"
+                class="swatch"
+                :aria-label="copyLabel(t(`showcase.palette.colors.${name}`), palette[name])"
+                @click="copy(palette[name])"
+              >
+                <span class="swatch__color" :style="{ background: palette[name] }" />
+                <span class="swatch__name">{{ t(`showcase.palette.colors.${name}`) }}</span>
+                <code class="swatch__value">{{ palette[name] }}</code>
+              </button>
+            </div>
           </div>
+          <p class="palette__hint">{{ t('showcase.palette.hint') }}</p>
         </div>
       </section>
 
-      <section id="language" class="language-section" aria-labelledby="palette-title">
-        <h2 id="palette-title" class="section-title">{{ t('showcase.paletteTitle') }}</h2>
-        <div class="foundations-grid">
-          <section class="semantic-palette" aria-labelledby="semantic-palette-title">
-            <h3 id="semantic-palette-title">{{ t('showcase.semanticPalette') }}</h3>
-            <div v-for="mode in (['light', 'dark'] as const)" :key="mode" class="semantic-palette-mode">
-              <h4>{{ t(`showcase.${mode}`) }}</h4>
-              <div v-for="group in semanticGroups" :key="group.key" class="semantic-group">
-                <h5>{{ t(`showcase.colorGroups.${group.key}`) }}</h5>
-                <div class="neutral-tokens">
+      <section id="colors" class="section" aria-labelledby="colors-title">
+        <header class="section__head">
+          <h2 id="colors-title">{{ t('showcase.colors.title') }}</h2>
+          <p>{{ t('showcase.colors.lede') }}</p>
+        </header>
+        <div class="modes">
+          <section
+            v-for="mode in (['light', 'dark'] as const)"
+            :key="mode"
+            class="mode"
+            :style="createCssVariables(mode)"
+            :aria-labelledby="`mode-${mode}`"
+          >
+            <header class="mode__head">
+              <h3 :id="`mode-${mode}`">{{ t(`showcase.colors.${mode}.title`) }}</h3>
+              <p>{{ t(`showcase.colors.${mode}.note`) }}</p>
+            </header>
+            <div v-for="(names, group) in roles" :key="group" class="mode__group">
+              <h4>{{ t(`showcase.colors.groups.${group}`) }}</h4>
+              <ul class="tiles">
+                <li v-for="role in names" :key="role">
                   <button
-                    v-for="role in group.roles"
-                    :key="role"
                     type="button"
-                    class="neutral-token"
-                    :aria-label="t('showcase.copyColor', { color: `${t(`showcase.${mode}`)} · ${roleLabel(role)}`, hex: themes[mode][role].toUpperCase() })"
-                    @click="copy(themes[mode][role].toUpperCase())"
-                  ><span class="neutral-chip" :style="{ backgroundColor: themes[mode][role] }" /><span class="token-name">{{ roleLabel(role) }}</span><span class="token-hex">{{ themes[mode][role].toUpperCase() }}</span></button>
-                </div>
-              </div>
+                    class="tile"
+                    :aria-label="copyLabel(t(`showcase.colors.roles.${role}`), themes[mode][role])"
+                    @click="copy(themes[mode][role])"
+                  >
+                    <span class="sample" :data-role="role" :style="{ '--sample': themes[mode][role] }" />
+                    <span class="tile__name">{{ t(`showcase.colors.roles.${role}`) }}</span>
+                    <code class="tile__value">{{ themes[mode][role] }}</code>
+                  </button>
+                </li>
+              </ul>
             </div>
           </section>
-          <div class="type-sheet">
-            <h3>{{ t('showcase.typography') }}</h3>
-            <div class="type-sample"><code class="font-token">--ti-font-serif</code><p class="type-serif">{{ t('showcase.typeSerifSample') }}</p></div>
-            <div class="type-sample"><code class="font-token">--ti-font-sans</code><p class="type-body">{{ t('showcase.typeBodySample') }}</p></div>
-            <div class="type-sample"><code class="font-token">--ti-font-mono</code><code class="type-mono">import { TiButton } from '@teal-ink/vue'</code></div>
-          </div>
         </div>
       </section>
 
-      <ComponentWorkshop />
-
-      <section id="start" class="start-section" aria-labelledby="start-title">
-        <h2 id="start-title" class="section-title">{{ t('showcase.start') }}</h2>
-        <div class="start-details">
-          <div class="install-panel">
-            <div class="install-command"><code><span class="muted" aria-hidden="true">$</span> {{ buildCommand }}</code><TiButton variant="text" size="small" :aria-label="t(copied ? 'showcase.copyAgain' : 'showcase.copyCommand')" @click="copy(buildCommand)">{{ t(copied ? 'showcase.copied' : 'showcase.copy') }}</TiButton></div>
-            <NCode :code="usage" language="html" class="usage-code" />
+      <section id="type" class="section" aria-labelledby="type-title">
+        <header class="section__head">
+          <h2 id="type-title">{{ t('showcase.type.title') }}</h2>
+          <p>{{ t('showcase.type.lede') }}</p>
+        </header>
+        <dl class="faces">
+          <div class="face">
+            <dt>
+              <span class="face__family">Noto Serif SC</span>
+              <code>--ti-font-serif</code>
+              <span>{{ t('showcase.type.serif.usage') }}</span>
+            </dt>
+            <dd class="face__sample face__sample--serif">{{ t('showcase.type.serif.sample') }}</dd>
           </div>
-          <section id="ecosystems" class="ecosystem-block" :aria-label="t('showcase.integration')">
-            <dl class="ecosystem-routes">
-              <div>
-                <dt>Vue 3</dt>
-                <dd><code>@teal-ink/vue</code></dd>
-              </div>
-              <div>
-                <dt>HTML · jQuery · React · Svelte · Angular</dt>
-                <dd><code>@teal-ink/elements</code></dd>
-              </div>
-            </dl>
-          </section>
+          <div class="face">
+            <dt>
+              <span class="face__family">Noto Sans SC</span>
+              <code>--ti-font-sans</code>
+              <span>{{ t('showcase.type.sans.usage') }}</span>
+            </dt>
+            <dd class="face__sample face__sample--sans">{{ t('showcase.type.sans.sample') }}</dd>
+          </div>
+          <div class="face">
+            <dt>
+              <span class="face__family">Noto Sans Mono</span>
+              <code>--ti-font-mono</code>
+              <span>{{ t('showcase.type.mono.usage') }}</span>
+            </dt>
+            <dd class="face__sample face__sample--mono">import { TiButton } from '@teal-ink/vue' · 4,820 · 08:30</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="components" class="section" aria-labelledby="components-title">
+        <header class="section__head">
+          <h2 id="components-title">{{ t('showcase.nav.components') }}</h2>
+          <p>{{ t('showcase.components.lede') }}</p>
+        </header>
+        <ComponentWorkshop />
+      </section>
+
+      <section id="start" class="section" aria-labelledby="start-title">
+        <header class="section__head">
+          <h2 id="start-title">{{ t('showcase.nav.start') }}</h2>
+          <p>{{ t('showcase.start.lede') }}</p>
+        </header>
+        <div class="routes">
+          <article v-for="route in routes" :key="route.title" class="route">
+            <h3>{{ route.title }}</h3>
+            <p>{{ route.text }}</p>
+            <div class="command">
+              <code>{{ route.install }}</code>
+              <TiButton
+                variant="text"
+                size="small"
+                :aria-label="t('common.copyValue', { value: route.install })"
+                @click="copy(route.install)"
+              >
+                {{ t('common.copy') }}
+              </TiButton>
+            </div>
+            <NCode :code="route.code" language="html" class="route__code" />
+          </article>
         </div>
       </section>
     </main>
-    <footer class="site-footer"><div class="footer-brand"><TiLogo :size="24" /><span>{{ t('showcase.brand') }}</span></div><a href="#top" class="footer-top">{{ t('showcase.top') }}<span aria-hidden="true">↑</span></a></footer>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__brand">
+          <TiLogo :size="20" />
+          <span>{{ t('showcase.footer.note') }}</span>
+        </p>
+        <nav :aria-label="t('showcase.footer.links')">
+          <a href="https://github.com/Sn0wo2/teal-ink-design">GitHub</a>
+          <a href="https://www.npmjs.com/package/@teal-ink/vue">npm</a>
+          <a href="#top">{{ t('showcase.footer.top') }}</a>
+        </nav>
+      </div>
+    </footer>
   </div>
 </template>
 
 <style scoped lang="scss">
 .showcase {
-  width: min(1200px, calc(100% - var(--ti-space-16)));
-  margin-inline: auto;
+  --gutter: var(--ti-space-8);
   color: var(--ti-color-text);
   overflow-wrap: anywhere;
 }
-h1, h2, h3, p { margin: 0; }
-a:not(.n-button) { color: inherit; text-decoration: none; }
-a, button { -webkit-tap-highlight-color: transparent; }
-.site-header, .brand, .main-nav, .header-tools, .hero-actions, .install-command, .site-footer, .footer-brand { display: flex; align-items: center; }
+.wrap {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+code { font-family: var(--ti-font-mono); }
+.skip-link {
+  position: fixed;
+  top: var(--ti-space-3);
+  left: var(--ti-space-3);
+  z-index: 20;
+  padding: var(--ti-space-3) var(--ti-space-4);
+  border: 1px solid var(--ti-color-border-strong);
+  border-radius: var(--ti-radius-control);
+  background: var(--ti-color-raised);
+  color: var(--ti-color-text);
+  transform: translateY(calc(-100% - var(--ti-space-6)));
+
+  &:focus { transform: none; }
+}
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 9;
-  justify-content: space-between;
-  gap: var(--ti-space-6);
-  min-height: 96px;
+  z-index: 10;
   border-bottom: 1px solid var(--ti-color-border);
   background: var(--ti-color-canvas);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--ti-space-10);
+  min-height: 72px;
+}
+.brand {
+  --ti-logo-accent: var(--ti-palette-teal);
 
-  @supports (backdrop-filter: blur(1px)) {
-    background: color-mix(in srgb, var(--ti-color-canvas) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(1.1);
-    -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  }
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ti-space-3);
+  min-height: 44px;
+  color: var(--ti-color-text);
+  text-decoration: none;
+}
+.brand__name { font: 400 1.25rem / 1 var(--ti-font-serif); }
+.site-nav {
+  display: flex;
+  gap: var(--ti-space-6);
+  margin-right: auto;
 
-  @media (prefers-reduced-transparency: reduce) {
-    background: var(--ti-color-canvas);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ti-color-text-secondary);
+    text-decoration: none;
+    text-underline-offset: 6px;
+
+    &:hover {
+      color: var(--ti-color-text);
+      text-decoration: underline;
+    }
   }
 }
-.brand, .workspace-identity, .footer-brand { --ti-logo-accent: var(--ti-palette-primary); gap: var(--ti-space-3); }
-.brand { flex-shrink: 0; }
-.brand-name { font: 400 1.375rem / var(--ti-line-height-heading) var(--ti-font-serif); }
-.main-nav { gap: var(--ti-space-8); color: var(--ti-color-text-secondary); }
-.main-nav a { padding-block: var(--ti-space-3); }
-.main-nav a:hover, .text-link:hover, .footer-top:hover { color: var(--ti-color-accent-text); }
-.header-tools { gap: var(--ti-space-3); }
-.main-content { display: grid; gap: var(--ti-space-20); padding-bottom: var(--ti-space-20); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ti-space-16); align-items: center; padding-top: var(--ti-space-16); }
-.hero-copy { padding-bottom: var(--ti-space-6); }
-.hero h1 { font: 400 var(--ti-font-size-display) / var(--ti-line-height-heading) var(--ti-font-serif); letter-spacing: -0.045em; }
-.hero h1 span { display: block; }
-.hero-description { max-width: 32em; margin-top: var(--ti-space-6); color: var(--ti-color-text-secondary); font-size: var(--ti-font-size-body); line-height: var(--ti-line-height-body); text-wrap: pretty; }
-.hero-actions { gap: var(--ti-space-6); flex-wrap: wrap; margin-top: var(--ti-space-8); }
-.button-arrow { margin-left: var(--ti-space-4); }
-.text-link { display: inline-flex; align-items: center; gap: var(--ti-space-3); min-height: var(--ti-control-height); }
-.interface-specimen { min-width: 0; }
-.muted { color: var(--ti-color-text-secondary); }
-.swatch-field { position: relative; max-width: 560px; aspect-ratio: 1 / 1; }
-.swatch-card {
-  position: absolute;
+.site-tools {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--ti-space-1);
-  padding: var(--ti-space-3) var(--ti-space-4);
-  aspect-ratio: 1 / 1;
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  border-radius: var(--ti-radius-swatch);
-  corner-shape: var(--ti-corner-shape);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 16%);
-  transform: rotate(var(--tilt));
-  transition: transform var(--ti-motion-duration) var(--ti-motion-easing);
-  appearance: none;
-  color: var(--ti-palette-ink);
+  flex: none;
+  align-items: center;
+  gap: var(--ti-space-2);
+}
+.language {
+  height: calc(var(--ti-control-height) + 2 * var(--ti-space-1) + 2px);
+  min-width: 44px;
+  padding-inline: var(--ti-space-4);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-pill);
+  background: var(--ti-color-surface);
+  color: var(--ti-color-text);
+  font: inherit;
+  font-size: var(--ti-font-size-label);
+  cursor: pointer;
+
+  &:hover { border-color: var(--ti-color-border-strong); }
+}
+main:focus { outline: none; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--ti-space-16);
+  align-items: center;
+  padding-block: var(--ti-space-20);
+}
+.hero__eyebrow {
+  margin-bottom: var(--ti-space-6);
+  color: var(--ti-color-text-secondary);
+  font: var(--ti-font-size-label) / 1.5 var(--ti-font-mono);
+  letter-spacing: 0.02em;
+}
+.hero h1 {
+  font: 400 var(--ti-font-size-display) / 1.15 var(--ti-font-serif);
+  text-wrap: balance;
+
+  &:lang(en) {
+    font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+    letter-spacing: -0.02em;
+  }
+
+  span { display: block; }
+}
+.hero__lede {
+  max-width: 34em;
+  margin-top: var(--ti-space-6);
+  color: var(--ti-color-text-secondary);
+  font-size: 1rem;
+  line-height: var(--ti-line-height-body);
+  text-wrap: pretty;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ti-space-3);
+  margin-top: var(--ti-space-10);
+}
+.palette {
+  display: grid;
+  gap: var(--ti-space-6);
+  min-width: 0;
+}
+.palette__group {
+  display: grid;
+  gap: var(--ti-space-3);
+}
+.palette__label, .palette__hint {
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-label);
+}
+.palette__row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--ti-space-3);
+}
+.swatch, .tile {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ti-radius-control);
+  background: none;
+  color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.swatch-card:hover, .swatch-card:focus-visible { z-index: 20; transform: rotate(0deg) translateY(-6px); }
-.swatch-card--on-paper { color: var(--ti-palette-paper); }
-.swatch-card-name { font: 400 1rem / 1.3 var(--ti-font-serif); }
-.swatch-card-hex { color: inherit; opacity: 0.68; font: var(--ti-font-size-caption) / 1.5 var(--ti-font-mono); }
-.language-section { padding-top: var(--ti-space-12); border-top: 1px solid var(--ti-color-border); }
-.section-title { font: 400 var(--ti-font-size-heading) / var(--ti-line-height-heading) var(--ti-font-serif); text-wrap: pretty; }
-.language-section > .section-title { margin-bottom: var(--ti-space-10); }
-.foundations-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--ti-space-12); align-items: start; }
-.semantic-palette > h3, .type-sheet > h3 { font-size: var(--ti-font-size-body); font-weight: 500; }
-.semantic-palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ti-space-6) var(--ti-space-12); }
-.semantic-palette > h3 { grid-column: 1 / -1; }
-.neutral-tokens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ti-space-3); }
-.semantic-palette-mode h4 { margin: 0 0 var(--ti-space-3); color: var(--ti-color-text); font-size: var(--ti-font-size-body); font-weight: 500; }
-.semantic-group + .semantic-group { margin-top: var(--ti-space-4); }
-.semantic-group h5 { margin: 0 0 var(--ti-space-2); color: var(--ti-color-text-secondary); font-size: var(--ti-font-size-caption); font-weight: 500; }
-.neutral-token { appearance: none; min-width: 0; padding: 0; border: 0; border-radius: var(--ti-radius-control); corner-shape: var(--ti-corner-shape-control); background: transparent; color: var(--ti-color-text); font: inherit; text-align: left; cursor: pointer; }
-.neutral-token { display: grid; align-content: start; gap: var(--ti-space-1); padding-bottom: var(--ti-space-2); }
-.neutral-token:hover .token-name { color: var(--ti-color-accent-text); }
-.neutral-chip { display: block; width: 64px; height: 64px; aspect-ratio: 1 / 1; justify-self: start; margin-bottom: var(--ti-space-2); border: 1px solid var(--ti-color-border); border-radius: var(--ti-radius-control); corner-shape: var(--ti-corner-shape-control); }
-.token-name { font-size: var(--ti-font-size-label); }
-.token-hex { color: var(--ti-color-text-secondary); font: var(--ti-font-size-caption) / var(--ti-line-height-body) var(--ti-font-mono); }
-.type-sheet { position: sticky; top: 128px; min-width: 0; padding-left: var(--ti-space-10); border-left: 1px solid var(--ti-color-border); }
-.type-sample { margin-top: var(--ti-space-6); }
-.font-token { display: block; margin-bottom: var(--ti-space-2); color: var(--ti-color-text-secondary); font: var(--ti-font-size-caption) / var(--ti-line-height-control) var(--ti-font-mono); }
-.type-serif { font: 400 var(--ti-font-size-heading) / var(--ti-line-height-heading) var(--ti-font-serif); }
-.type-body { max-width: 27em; line-height: var(--ti-line-height-body); }
-.type-mono { font: var(--ti-font-size-label) / var(--ti-line-height-body) var(--ti-font-mono); overflow-wrap: anywhere; }
-.start-section { display: grid; gap: var(--ti-space-10); padding-top: var(--ti-space-12); border-top: 1px solid var(--ti-color-border); }
-.start-details { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: var(--ti-space-12); }
-.install-panel { min-width: 0; overflow: hidden; border: 1px solid var(--ti-color-border); border-radius: var(--ti-radius-control); corner-shape: var(--ti-corner-shape-control); background: var(--ti-color-raised); }
-.install-command { justify-content: space-between; gap: var(--ti-space-2); padding: var(--ti-space-3) var(--ti-space-5); background: var(--ti-color-surface); border-bottom: 1px solid var(--ti-color-border); }
-.install-command code { font: var(--ti-font-size-label) / var(--ti-line-height-body) var(--ti-font-mono); }
-.install-command code .muted { margin-right: var(--ti-space-2); }
-.usage-code { display: block; max-width: 100%; padding: var(--ti-space-5); overflow: auto; font-size: var(--ti-font-size-label); line-height: var(--ti-line-height-body); }
-.ecosystem-block { padding-left: var(--ti-space-10); border-left: 1px solid var(--ti-color-border); }
-.ecosystem-routes { margin: 0; }
-.ecosystem-routes > div + div { margin-top: var(--ti-space-6); padding-top: var(--ti-space-6); border-top: 1px solid var(--ti-color-border-subtle); }
-.ecosystem-routes dd { margin: var(--ti-space-2) 0 0; }
-.ecosystem-routes code { font: var(--ti-font-size-label) / var(--ti-line-height-body) var(--ti-font-mono); }
-.site-footer { justify-content: space-between; flex-wrap: wrap; gap: var(--ti-space-6); padding-block: var(--ti-space-6); border-top: 1px solid var(--ti-color-border); }
-.footer-brand { font: 400 1rem / var(--ti-line-height-heading) var(--ti-font-serif); }
-.footer-top { display: inline-flex; align-items: center; gap: var(--ti-space-3); min-height: var(--ti-control-height); font-size: var(--ti-font-size-label); }
-.skip-link {
-  position: fixed;
-  top: var(--ti-space-3);
-  left: var(--ti-space-4);
-  z-index: 10;
-  transform: translateY(calc(-100% - var(--ti-space-4)));
-  padding: var(--ti-space-3) var(--ti-space-4);
-  border: 1px solid var(--ti-color-border-strong);
+.swatch__color {
+  height: 72px;
+  margin-bottom: var(--ti-space-2);
+  border: 1px solid var(--ti-color-border);
   border-radius: var(--ti-radius-control);
-  corner-shape: var(--ti-corner-shape-control);
+  corner-shape: var(--ti-corner-shape);
+  transition: border-color var(--ti-motion-duration) var(--ti-motion-easing);
+}
+.swatch:hover .swatch__color { border-color: var(--ti-color-border-strong); }
+.swatch__value, .tile__value {
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-caption);
+  line-height: 1.6;
+}
+.section {
+  padding-block: var(--ti-space-20);
+  border-top: 1px solid var(--ti-color-border);
+}
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ti-space-4) var(--ti-space-16);
+  align-items: end;
+  margin-bottom: var(--ti-space-12);
+
+  h2 { font: 400 var(--ti-font-size-heading) / var(--ti-line-height-heading) var(--ti-font-serif); }
+
+  p {
+    max-width: 36em;
+    color: var(--ti-color-text-secondary);
+    line-height: var(--ti-line-height-body);
+    text-wrap: pretty;
+  }
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ti-space-6);
+}
+.mode {
+  display: grid;
+  align-content: start;
+  gap: var(--ti-space-6);
+  min-width: 0;
+  padding: var(--ti-space-6);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-surface);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--ti-color-canvas);
+  color: var(--ti-color-text);
+}
+.mode__head {
+  h3 { font: 400 1.25rem / 1.3 var(--ti-font-serif); }
+
+  p {
+    margin-top: var(--ti-space-1);
+    color: var(--ti-color-text-secondary);
+    font-size: var(--ti-font-size-label);
+  }
+}
+.mode__group h4 {
+  margin-bottom: var(--ti-space-3);
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-label);
+  font-weight: 500;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--ti-space-4) var(--ti-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile__name {
+  font-size: var(--ti-font-size-label);
+  line-height: 1.4;
+}
+.sample {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin-bottom: var(--ti-space-2);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-control);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--sample);
+  transition: border-color var(--ti-motion-duration) var(--ti-motion-easing);
+
+  &:is(
+    [data-role='text'],
+    [data-role='textSecondary'],
+    [data-role='accentText'],
+    [data-role='onAccent'],
+    [data-role='onSelection'],
+    [data-role='success'],
+    [data-role='info'],
+    [data-role='warning'],
+    [data-role='error']
+  ) {
+    background: var(--ti-color-canvas);
+    color: var(--sample);
+    font: 400 1.25rem / 1 var(--ti-font-serif);
+
+    &::after { content: 'Aa'; }
+  }
+
+  &[data-role='onAccent'] { background: var(--ti-color-accent); }
+  &[data-role='onSelection'] { background: var(--ti-color-selection); }
+
+  &[data-role^='border'] {
+    border: 2px solid var(--sample);
+    background: var(--ti-color-canvas);
+  }
+
+  &[data-role='focus'] {
+    height: 36px;
+    margin: var(--ti-space-1) var(--ti-space-1) var(--ti-space-3);
+    outline: 2px solid var(--sample);
+    outline-offset: 2px;
+    background: var(--ti-color-canvas);
+  }
+}
+.tile:hover .sample:not([data-role^='border']) { border-color: var(--ti-color-border-strong); }
+.faces { display: grid; }
+.face {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.3fr) minmax(0, 1fr);
+  gap: var(--ti-space-10);
+  padding-block: var(--ti-space-8);
+  border-top: 1px solid var(--ti-color-border-subtle);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  dt {
+    display: grid;
+    align-content: start;
+    gap: var(--ti-space-1);
+    color: var(--ti-color-text-secondary);
+    font-size: var(--ti-font-size-label);
+  }
+
+  code { font-size: var(--ti-font-size-label); }
+}
+.face__family {
+  color: var(--ti-color-text);
+  font-size: var(--ti-font-size-body);
+  font-weight: 500;
+}
+.face__sample { min-width: 0; }
+.face__sample--serif { font: 400 clamp(2rem, 4vw, 3rem) / 1.2 var(--ti-font-serif); }
+.face__sample--sans {
+  max-width: 36em;
+  line-height: var(--ti-line-height-body);
+  text-wrap: pretty;
+}
+.face__sample--mono { font: var(--ti-font-size-body) / 1.6 var(--ti-font-mono); }
+.routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ti-space-6);
+}
+.route {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: var(--ti-space-4);
+  min-width: 0;
+  padding: var(--ti-space-6);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-surface);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--ti-color-surface);
+
+  h3 { font: 400 1.25rem / 1.3 var(--ti-font-serif); }
+
+  p {
+    color: var(--ti-color-text-secondary);
+    line-height: var(--ti-line-height-body);
+  }
+}
+.command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ti-space-3);
+  min-width: 0;
+  padding: var(--ti-space-2) var(--ti-space-4);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-control);
+  corner-shape: var(--ti-corner-shape);
   background: var(--ti-color-raised);
 
-  @supports (backdrop-filter: blur(1px)) {
-    background: color-mix(in srgb, var(--ti-color-raised) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(1.1);
-    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  code { font-size: var(--ti-font-size-label); }
+}
+.route__code {
+  display: block;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--ti-space-4);
+  border: 1px solid var(--ti-color-border);
+  border-radius: var(--ti-radius-control);
+  corner-shape: var(--ti-corner-shape);
+  background: var(--ti-color-raised);
+  font-size: var(--ti-font-size-label);
+}
+.site-footer { border-top: 1px solid var(--ti-color-border); }
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ti-space-4) var(--ti-space-8);
+  padding-block: var(--ti-space-6);
+  color: var(--ti-color-text-secondary);
+  font-size: var(--ti-font-size-label);
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ti-space-6);
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    background: var(--ti-color-raised);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--ti-color-text);
+      text-decoration: underline;
+    }
   }
 }
-.skip-link:focus { transform: translateY(0); }
-@media (max-width: 1100px) {
-  .hero { gap: var(--ti-space-10); }
-  .hero h1 { font-size: clamp(2.5rem, 4.5vw, 3.5rem); }
-  .foundations-grid { gap: var(--ti-space-8); }
-  .semantic-palette { grid-template-columns: minmax(0, 1fr); gap: var(--ti-space-8); }
-  .type-sheet { padding-left: var(--ti-space-8); }
+.site-footer__brand {
+  --ti-logo-accent: var(--ti-palette-teal);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ti-space-3);
 }
-@media (max-width: 820px) {
-  .site-header { flex-wrap: wrap; padding-block: var(--ti-space-5) var(--ti-space-3); gap: var(--ti-space-4); }
-  .main-nav { order: 3; width: 100%; justify-content: space-between; gap: var(--ti-space-4); border-top: 1px solid var(--ti-color-border-subtle); padding-top: var(--ti-space-1); }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--ti-space-8); padding-top: var(--ti-space-10); }
-  .hero-copy { max-width: 36em; padding: 0; }
-  .hero h1 { font-size: var(--ti-font-size-display); }
-  .interface-specimen { width: 100%; max-width: 560px; }
-  .language-section > .section-title { margin-bottom: var(--ti-space-8); }
-  .foundations-grid, .start-details { grid-template-columns: minmax(0, 1fr); gap: var(--ti-space-8); }
-  .type-sheet, .ecosystem-block { padding: var(--ti-space-6) 0 0; border-top: 1px solid var(--ti-color-border); border-left: 0; }
-  .type-sheet { position: static; }
-  .main-content { gap: var(--ti-space-12); padding-bottom: var(--ti-space-12); }
-  .language-section, .start-section { padding-top: var(--ti-space-8); }
-  .start-section { gap: var(--ti-space-8); }
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ti-space-12);
+  }
+  .palette { max-width: 640px; }
+  .section__head { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) {
-  .showcase { width: calc(100% - var(--ti-space-8)); }
-  .brand { gap: var(--ti-space-2); }
-  .brand-name { font-size: 1.125rem; }
-  .header-tools { gap: var(--ti-space-1); }
-  .site-header { column-gap: var(--ti-space-2); }
-  .main-nav { font-size: var(--ti-font-size-label); }
-  .hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
-  .hero h1:lang(en) { font-size: clamp(2rem, 8.5vw, 2.625rem); }
-  .hero-actions { gap: var(--ti-space-5); }
-  .swatch-card { padding: var(--ti-space-2) var(--ti-space-3); }
-  .swatch-card-name { font-size: 0.875rem; }
-  .install-command, .usage-code { padding-inline: var(--ti-space-4); }
-  .site-footer { gap: var(--ti-space-4); }
+@media (max-width: 860px) {
+  .modes, .routes { grid-template-columns: minmax(0, 1fr); }
+  .face {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ti-space-3);
+  }
 }
-@media (max-width: 360px) {
-  .brand :deep(svg) { width: 24px; height: 24px; }
-  .brand-name { max-width: 44px; font-size: 1rem; }
+@media (max-width: 720px) {
+  .showcase { --gutter: var(--ti-space-4); }
+  .site-header { position: static; }
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0 var(--ti-space-4);
+    min-height: 0;
+    padding-top: var(--ti-space-3);
+  }
+  .site-tools { margin-left: auto; }
+  .site-nav {
+    order: 1;
+    justify-content: space-between;
+    width: 100%;
+    margin: var(--ti-space-2) 0 0;
+    border-top: 1px solid var(--ti-color-border-subtle);
+  }
+  .hero { padding-block: var(--ti-space-10) var(--ti-space-16); }
+  .hero__actions { margin-top: var(--ti-space-8); }
+  .section { padding-block: var(--ti-space-12); }
+  .section__head { margin-bottom: var(--ti-space-8); }
+  .mode, .route { padding: var(--ti-space-4); }
 }
-@media (pointer: coarse) {
-  .brand, .main-nav a, .text-link, .footer-top { min-height: 44px; }
-  .header-tools :deep(.n-button) { min-width: 44px; }
-  .swatch-card { min-width: 88px; min-height: 64px; }
+@media (max-width: 420px) {
+  .brand__name { display: none; }
+  .swatch__color { height: 56px; }
 }
 </style>
