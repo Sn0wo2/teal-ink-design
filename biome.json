@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -19,6 +19,7 @@
       "preset": "recommended",
       "complexity": {
         "noStaticOnlyClass": "error",
+        "useLiteralKeys": "off",
         "noUnnecessaryTemplateExpression": "error",
         "noUselessCatch": "error",
         "noUselessConstructor": "error",
@@ -124,16 +125,6 @@
         "rules": {
           "a11y": {
             "useSemanticElements": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["examples/showcase/src/components/ComponentWorkshop.vue"],
-      "linter": {
-        "rules": {
-          "performance": {
-            "noDynamicNamespaceImportAccess": "off"
           }
         }
       }

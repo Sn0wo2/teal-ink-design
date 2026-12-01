@@ -1,7 +1,7 @@
 {
   "name": "teal-ink-theme",
   "displayName": "Teal Ink",
-  "description": "Teal Ink Design color themes for VS Code and compatible editors.",
+  "description": "Teal Ink light and dark themes for VS Code and compatible editors: warm paper, warm ink, and teal kept for accents.",
   "version": "0.1.0",
   "publisher": "sn0wo2",
   "license": "MIT",
